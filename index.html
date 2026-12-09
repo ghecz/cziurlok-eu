@@ -3,20 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>cziurlok.eu</title>
+  <title>cziurlok.eu | Personal Dashboard</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <button id="theme-toggle">🌙 Dark Mode</button>
-  <div class="clock-container">
-    <div id="clock">00:00:00</div>
-    <div id="date"></div>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+      <div class="logo">◈ cziurlok.eu</div>
+
+      <button id="theme-toggle" type="button">
+        ☀️ Light Mode
+      </button>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <span class="subtitle">PERSONAL HOMEPAGE</span>
+
+        <h1>Willkommen auf cziurlok.eu</h1>
+
+        <p>
+          Meine persönliche Spielwiese für Webentwicklung,
+          Netzwerke und IT-Projekte.
+        </p>
+      </section>
+
+      <section class="dashboard">
+
+        <article class="card">
+          <h2>🕒 Lokale Uhrzeit</h2>
+
+          <div id="clock">00:00:00</div>
+          <div id="date"></div>
+        </article>
+
+        <article class="card">
+          <h2>🌐 Website</h2>
+
+          <p class="status">● Domain eingerichtet</p>
+          <p class="status">● Cloudflare eingerichtet</p>
+
+          <small>
+            Statusinformationen zum Website-Setup
+          </small>
+        </article>
+
+        <article class="card">
+          <h2>💻 Meine Projekte</h2>
+
+          <p>
+            Webentwicklung · Linux · Networking
+          </p>
+
+          <p>
+            Hier dokumentiere ich zukünftig
+            meine eigenen IT-Projekte.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>⚙️ Networking &amp; Homelab</h2>
+
+          <p>
+            Juniper · Arista · Palo Alto
+          </p>
+
+          <p>
+            Experimente mit Netzwerken,
+            Linux und meinem zukünftigen Homeserver.
+          </p>
+        </article>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Persönliches Webprojekt
+    </footer>
+
   </div>
-  <h1>Willkommen auf cziurlok.eu</h1>
-  <p>Meine erste Website auf Cloudflare Pages.</p>
-  <p>✅ Domain funktioniert</p>
-  <p>✅ Cloudflare funktioniert</p>
-  <p><img src="bilder/Borussia_Dortmund.png" alt="BVB" class="bvb"></p>
-  <script src="script.js"></script>
+
 </body>
 </html>
