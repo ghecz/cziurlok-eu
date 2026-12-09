@@ -1,33 +1,240 @@
-const button = document.getElementById("theme-toggle");
+/* Grundlegende Einstellungen */
 
-button.addEventListener("click", function() {
-  document.body.classList.toggle("dark");
-
-  if (document.body.classList.contains("dark")) {
-    button.textContent = "☀️ Light Mode";
-  } else {
-    button.textContent = "🌙 Dark Mode";
-  }
-});
-function updateClock() {
-  const now = new Date();
-
-  const time = now.toLocaleTimeString("de-DE", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit"
-  });
-
-  const date = now.toLocaleDateString("de-DE", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
-
-  document.getElementById("clock").textContent = time;
-  document.getElementById("date").textContent = date;
+* {
+  box-sizing: border-box;
 }
 
-updateClock();
-setInterval(updateClock, 1000);
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f0f3f8;
+  color: #172033;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+
+body.dark {
+  background: #10141d;
+  color: #e8edf6;
+}
+
+/* Hauptcontainer */
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 25px;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d7dfea;
+}
+
+.dark .header {
+  border-color: #364153;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #eab308;
+}
+
+/* Dark-Mode-Schalter */
+
+#theme-toggle {
+  background: #ffffff;
+  color: #172033;
+  border: 1px solid #d7dfea;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dark #theme-toggle {
+  background: #283244;
+  color: #ffffff;
+  border-color: #697489;
+}
+
+#theme-toggle:hover {
+  background: #eab308;
+  color: #111111;
+}
+
+/* Willkommensbereich */
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 45px;
+}
+
+.subtitle {
+  color: #eab308;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #526075;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.dark .hero p {
+  color: #9aa8bb;
+}
+
+/* Dashboard */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Kacheln */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d7dfea;
+  border-radius: 15px;
+  padding: 28px;
+  min-width: 0;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.2s;
+}
+
+.dark .card {
+  background: #1c2534;
+  border-color: #344054;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h2 {
+  font-size: 19px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #526075;
+}
+
+.dark .card p {
+  color: #9aa8bb;
+}
+
+/* Uhr */
+
+#clock {
+  font-family: monospace;
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: bold;
+  color: #24dc98;
+  letter-spacing: 2px;
+  margin: 20px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#date {
+  color: #526075;
+  font-size: 15px;
+}
+
+.dark #date {
+  color: #9aa8bb;
+}
+
+/* Status */
+
+.card .status {
+  color: #16865d;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.dark .card .status {
+  color: #24dc98;
+}
+
+.card small {
+  display: block;
+  margin-top: 18px;
+  color: #78869a;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 40px 10px 15px;
+  font-size: 13px;
+  color: #78869a;
+}
+
+/* Responsive Design */
+
+@media (max-width: 650px) {
+
+  .container {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  #theme-toggle {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 45px 5px 30px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  #clock {
+    font-size: clamp(26px, 8vw, 38px);
+  }
+}
