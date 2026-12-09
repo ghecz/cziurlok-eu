@@ -1,3 +1,4 @@
+
 body {
   background-color: #ffffff;
   color: #222222;
@@ -42,4 +43,85 @@ body.dark {
 .bvb {
     width: 100px;
     border-radius: 10px;
+}
+/* Grundlegendes Responsive Design */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Bilder passen sich automatisch an */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Überschrift */
+
+h1 {
+  font-size: 32px;
+  text-align: center;
+}
+
+/* Dark-Mode-Schalter */
+
+#theme-toggle {
+  display: block;
+  margin: 20px auto;
+}
+
+/* Anpassungen für Smartphones */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Uhr verkleinern */
+
+  .clock-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  #clock {
+    font-size: clamp(24px, 8vw, 36px);
+    letter-spacing: 1px;
+  }
+
+  #date {
+    font-size: 14px;
+  }
+
+  /* BVB-Bild */
+
+  .bvb {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Dark-Mode-Button */
+
+  #theme-toggle {
+    padding: 12px 20px;
+    font-size: 16px;
+  }
 }
