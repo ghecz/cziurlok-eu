@@ -16,6 +16,29 @@ body.dark {
   border-radius: 8px;
   background-color: orange;
 }
+.clock-container {
+  text-align: center;
+  margin: 30px auto;
+  padding: 25px;
+  max-width: 350px;
+  background: #252525;
+  color: #00ff88;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#clock {
+  font-family: monospace;
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+#date {
+  font-size: 16px;
+  margin-top: 10px;
+  color: #cccccc;
+}
 .bvb {
     width: 100px;
     border-radius: 10px;
