@@ -1,127 +1,33 @@
+const button = document.getElementById("theme-toggle");
 
-body {
-  background-color: #ffffff;
-  color: #222222;
-  transition: background-color 0.3s, color 0.3s;
-}
+button.addEventListener("click", function() {
+  document.body.classList.toggle("dark");
 
-body.dark {
-  background-color: #121212;
-  color: #ffffff;
-}
-
-#theme-toggle {
-  padding: 10px 20px;
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  background-color: orange;
-}
-.clock-container {
-  text-align: center;
-  margin: 30px auto;
-  padding: 25px;
-  max-width: 350px;
-  background: #252525;
-  color: #00ff88;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-#clock {
-  font-family: monospace;
-  font-size: 48px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-#date {
-  font-size: 16px;
-  margin-top: 10px;
-  color: #cccccc;
-}
-.bvb {
-    width: 100px;
-    border-radius: 10px;
-}
-/* Grundlegendes Responsive Design */
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-}
-
-/* Bilder passen sich automatisch an */
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Überschrift */
-
-h1 {
-  font-size: 32px;
-  text-align: center;
-}
-
-/* Dark-Mode-Schalter */
-
-#theme-toggle {
-  display: block;
-  margin: 20px auto;
-}
-
-/* Anpassungen für Smartphones */
-
-@media (max-width: 600px) {
-
-  body {
-    padding: 12px;
+  if (document.body.classList.contains("dark")) {
+    button.textContent = "☀️ Light Mode";
+  } else {
+    button.textContent = "🌙 Dark Mode";
   }
+});
+function updateClock() {
+  const now = new Date();
 
-  h1 {
-    font-size: 24px;
-  }
+  const time = now.toLocaleTimeString("de-DE", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
 
-  p {
-    font-size: 16px;
-    line-height: 1.6;
-  }
+  const date = now.toLocaleDateString("de-DE", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
 
-  /* Uhr verkleinern */
-
-  .clock-container {
-    width: 100%;
-    max-width: 100%;
-    padding: 15px;
-  }
-
-  #clock {
-    font-size: clamp(24px, 8vw, 36px);
-    letter-spacing: 1px;
-  }
-
-  #date {
-    font-size: 14px;
-  }
-
-  /* BVB-Bild */
-
-  .bvb {
-    max-width: 100%;
-    height: auto;
-  }
-
-  /* Dark-Mode-Button */
-
-  #theme-toggle {
-    padding: 12px 20px;
-    font-size: 16px;
-  }
+  document.getElementById("clock").textContent = time;
+  document.getElementById("date").textContent = date;
 }
+
+updateClock();
+setInterval(updateClock, 1000);
