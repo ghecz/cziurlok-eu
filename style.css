@@ -410,3 +410,20 @@ footer {
   display: block;
   margin-top: 10px;
 }
+/* Link zur Finanzmarktseite */
+
+.market-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 18px;
+  background: #eab308;
+  color: #111111;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.market-link:hover {
+  background: #facc15;
+}
