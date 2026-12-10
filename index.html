@@ -82,18 +82,67 @@
           <small id="exchange-date"></small>
         </article>
 
-        <article class="card">
-          <h2>⚙️ Networking &amp; Homelab</h2>
+        <article class="card weather-card">
 
-          <p>
-            Juniper · Arista · Palo Alto
-          </p>
+          <h2>🌤️ Live-Wetter</h2>
 
-          <p>
-            Experimente mit Netzwerken,
-            Linux und meinem zukünftigen Homeserver.
-          </p>
-        </article>
+          <form id="weather-form">
+            <label for="weather-city">Standort</label>
+
+            <div class="weather-search">
+              <input type="text" id="weather-city" value="Berlin" placeholder="Stadt eingeben" required>
+
+                <button type="submit" id="weather-button">Suchen</button>
+            </div>
+          </form>
+
+          <div id="weather-result" aria-live="polite">
+
+            <div class="weather-main">
+              <span id="weather-icon">🌤️</span>
+
+              <div>
+                <div id="weather-temperature">-- °C</div>
+                <div id="weather-description">Wetter wird geladen...</div>
+              </div>
+            </div>
+
+    <div class="weather-details">
+
+      <div>
+        <span>🌡️ Gefühlt</span>
+        <strong id="weather-feels">-- °C</strong>
+      </div>
+
+      <div>
+        <span>💨 Wind</span>
+        <strong id="weather-wind">-- km/h</strong>
+      </div>
+
+      <div>
+        <span>📈 Maximum</span>
+        <strong id="weather-max">-- °C</strong>
+      </div>
+
+      <div>
+        <span>📉 Minimum</span>
+        <strong id="weather-min">-- °C</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <small id="weather-status"></small>
+
+  <small>
+    Wetterdaten:
+    <a href="https://open-meteo.com/" target="_blank"
+       rel="noopener noreferrer">Open-Meteo</a>
+  </small>
+
+</article>
+
 
       </section>
 
