@@ -41,17 +41,22 @@
   <h2>Meine Watchlist</h2>
 
   <form id="add-symbol-form">
-    <label for="symbol-input">Börsensymbol hinzufügen</label>
+    <label for="symbol-input">Aktie, ETF oder Kryptowährung suchen</label>
 
     <div class="symbol-input-row">
       <input
         id="symbol-input"
-        type="text"
-        placeholder="z. B. NASDAQ:AAPL"
+        type="search"
+        placeholder="Apple, Microsoft, Bitcoin, MSCI World ..."
         maxlength="60"
+        autocomplete="off"
+        aria-controls="search-results"
         required
       >
-
+      <div id="search-results"
+        class="search-results"
+        aria-live="polite">
+      </div>
       <button type="submit">➕ Hinzufügen</button>
     </div>
   </form>
