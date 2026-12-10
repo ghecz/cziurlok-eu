@@ -1,1 +1,199 @@
+/* Finanzmarkt-Dashboard */
 
+.markets-panel {
+  background: #ffffff;
+  border: 1px solid #d7dfea;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.dark .markets-panel {
+  background: #1c2534;
+  border-color: #344054;
+}
+
+/* Navigation */
+
+.back-link {
+  color: #eab308;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Werkzeugleiste */
+
+.markets-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.markets-toolbar h2 {
+  margin: 0 0 8px;
+}
+
+.markets-toolbar p {
+  margin: 0;
+  color: #9aa8bb;
+}
+
+/* Buttons */
+
+#refresh-markets,
+.market-search-row button {
+  background: #eab308;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#refresh-markets:hover,
+.market-search-row button:hover {
+  background: #facc15;
+}
+
+#refresh-markets:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Suchfunktion */
+
+#market-search-form label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.market-search-row {
+  display: flex;
+  gap: 10px;
+}
+
+#market-search {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #697489;
+  background: #ffffff;
+  color: #172033;
+  font-size: 16px;
+}
+
+.dark #market-search {
+  background: #283244;
+  color: #ffffff;
+}
+
+/* Watchlist */
+
+.watchlist {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.market-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #e8edf5;
+}
+
+.dark .market-item {
+  background: #283244;
+}
+
+.market-name {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.market-symbol {
+  color: #9aa8bb;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.market-price {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.market-change {
+  font-size: 14px;
+  margin-top: 5px;
+  text-align: right;
+}
+
+.positive {
+  color: #24dc98;
+}
+
+.negative {
+  color: #ff6b6b;
+}
+
+/* Entfernen-Button */
+
+.remove-market {
+  background: transparent;
+  border: 1px solid #697489;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Meldungen und Datenquelle */
+
+#market-message {
+  min-height: 20px;
+  color: #9aa8bb;
+}
+
+.market-source {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #9aa8bb;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .markets-panel {
+    padding: 18px;
+  }
+
+  .markets-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .market-search-row {
+    flex-direction: column;
+  }
+
+  .market-item {
+    flex-wrap: wrap;
+  }
+
+  .market-price {
+    font-size: 18px;
+  }
+
+}
