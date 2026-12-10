@@ -1,18 +1,4 @@
-/* Finanzmarkt-Dashboard */
-
-.markets-panel {
-  background: #ffffff;
-  border: 1px solid #d7dfea;
-  border-radius: 15px;
-  padding: 30px;
-}
-
-.dark .markets-panel {
-  background: #1c2534;
-  border-color: #344054;
-}
-
-/* Navigation */
+/* TradingView-Testseite */
 
 .back-link {
   color: #eab308;
@@ -24,201 +10,199 @@
   text-decoration: underline;
 }
 
-/* Werkzeugleiste */
+/* TradingView-Kacheln */
 
-.markets-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+.tradingview-widget-container {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.tradingview-widget-container__widget {
+  width: 100%;
+  min-height: 220px;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .tradingview-widget-container {
+    width: 100%;
+  }
+
+}
+/* Dynamische Watchlist */
+
+.watchlist-controls {
+  background: #1c2534;
+  border: 1px solid #344054;
+  border-radius: 15px;
+  padding: 25px;
   margin-bottom: 25px;
 }
 
-.markets-toolbar h2 {
-  margin: 0 0 8px;
+.watchlist-controls h2 {
+  margin-top: 0;
 }
 
-.markets-toolbar p {
-  margin: 0;
-  color: #9aa8bb;
-}
-
-/* Buttons */
-
-#refresh-markets,
-.market-search-row button {
-  background: #eab308;
-  color: #111111;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#refresh-markets:hover,
-.market-search-row button:hover {
-  background: #facc15;
-}
-
-#refresh-markets:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-/* Suchfunktion */
-
-#market-search-form label {
-  display: block;
-  margin-bottom: 10px;
-}
-
-.market-search-row {
+.symbol-input-row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
-#market-search {
+#symbol-input {
   flex: 1;
   min-width: 0;
   padding: 12px;
   border-radius: 8px;
   border: 1px solid #697489;
-  background: #ffffff;
-  color: #172033;
+  background: #283244;
+  color: white;
   font-size: 16px;
 }
 
-.dark #market-search {
-  background: #283244;
-  color: #ffffff;
-}
-
-/* Watchlist */
-
-.watchlist {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.market-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 18px;
-  border-radius: 10px;
-  background: #e8edf5;
-}
-
-.dark .market-item {
-  background: #283244;
-}
-
-.market-name {
-  font-size: 17px;
+.symbol-input-row button {
+  padding: 12px 18px;
+  background: #eab308;
+  color: #111;
+  border: none;
+  border-radius: 8px;
   font-weight: bold;
-}
-
-.market-symbol {
-  color: #9aa8bb;
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-.market-price {
-  font-size: 20px;
-  font-weight: bold;
-  text-align: right;
-}
-
-.market-change {
-  font-size: 14px;
-  margin-top: 5px;
-  text-align: right;
-}
-
-.positive {
-  color: #24dc98;
-}
-
-.negative {
-  color: #ff6b6b;
-}
-
-/* Entfernen-Button */
-
-.remove-market {
-  background: transparent;
-  border: 1px solid #697489;
-  border-radius: 6px;
-  padding: 7px 10px;
-  color: inherit;
   cursor: pointer;
 }
 
-/* Meldungen und Datenquelle */
-
-#market-message {
+#watchlist-message {
+  color: #9aa8bb;
   min-height: 20px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.chart-header h2 {
+  margin: 0;
+}
+
+.remove-chart {
+  background: transparent;
+  border: 1px solid #697489;
+  color: #ff6b6b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.remove-chart:hover {
+  background: #374151;
+}
+
+@media (max-width: 650px) {
+  .symbol-input-row {
+    flex-direction: column;
+  }
+}
+/* ============================= */
+/* INTELLIGENTE SYMBOLSUCHE      */
+/* ============================= */
+
+.search-results {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.search-result {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid #344054;
+  border-radius: 8px;
+  background: #283244;
+  color: #e8edf6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: #364153;
+  border-color: #eab308;
+}
+
+.search-result strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.search-result small {
   color: #9aa8bb;
 }
 
-.market-source {
-  margin-top: 25px;
+.search-category {
+  color: #eab308;
   font-size: 12px;
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 12px;
   color: #9aa8bb;
+}
+/* ================================= */
+/* WATCHLIST-SORTIERUNG              */
+/* ================================= */
+
+.chart-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.move-chart {
+  background: transparent;
+  border: 1px solid #697489;
+  color: #e8edf6;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.move-chart:hover:not(:disabled) {
+  background: #364153;
+  border-color: #eab308;
+}
+
+.move-chart:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
 }
 
 /* Smartphone */
 
 @media (max-width: 650px) {
 
-  .markets-panel {
-    padding: 18px;
-  }
-
-  .markets-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .market-search-row {
-    flex-direction: column;
-  }
-
-  .market-item {
+  .chart-header {
     flex-wrap: wrap;
   }
 
-  .market-price {
-    font-size: 18px;
+  .chart-actions {
+    margin-left: auto;
   }
 
-}
-/* Kleine Kursgraphen */
-
-.market-sparkline {
-  display: block;
-  width: 160px;
-  max-width: 100%;
-  height: 60px;
-  margin-top: 12px;
-  margin-left: auto;
-}
-
-.market-price {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Smartphone */
-
-@media (max-width: 650px) {
-
-  .market-sparkline {
-    width: 130px;
-    height: 50px;
+  .move-chart {
+    padding: 10px;
   }
 
 }
