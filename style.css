@@ -287,6 +287,124 @@ footer {
   color: #16a36b;
   overflow-wrap: anywhere;
 }
+/* Wetter-Dashboard */
+
+.weather-search {
+  display: flex;
+  gap: 10px;
+}
+
+.weather-search input {
+  flex: 1;
+  min-width: 0;
+}
+
+#weather-button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #eab308;
+  color: #111111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#weather-button:hover {
+  background: #facc15;
+}
+
+#weather-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Temperatur und Wettersymbol */
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+#weather-icon {
+  font-size: 55px;
+}
+
+#weather-temperature {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: bold;
+  color: #24dc98;
+}
+
+#weather-description {
+  margin-top: 5px;
+  color: #9aa8bb;
+}
+
+/* Wetterdetails */
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.weather-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #e8edf5;
+}
+
+.dark .weather-details div {
+  background: #283244;
+}
+
+.weather-details span {
+  font-size: 13px;
+}
+
+.weather-details strong {
+  font-size: 17px;
+}
+
+#weather-status {
+  display: block;
+  margin-top: 15px;
+}
+
+.weather-card a {
+  color: #b58a00;
+}
+
+.dark .weather-card a {
+  color: #facc15;
+}
+
+/* Smartphone */
+
+@media (max-width: 400px) {
+
+  .weather-search {
+    flex-direction: column;
+  }
+
+  #weather-button {
+    width: 100%;
+  }
+
+  #weather-icon {
+    font-size: 42px;
+  }
+
+  .weather-details {
+    gap: 8px;
+  }
+
+}
 
 #exchange-date {
   display: block;
