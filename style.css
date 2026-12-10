@@ -427,3 +427,34 @@ footer {
 .market-link:hover {
   background: #facc15;
 }
+/* Uhr-Kachel optimieren */
+
+.clock-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.clock-card #clock {
+  margin-top: auto;
+  text-align: center;
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.clock-card #date {
+  text-align: center;
+  margin-bottom: auto;
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+  .clock-card {
+    min-height: 220px;
+  }
+
+  .clock-card #clock {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+}
