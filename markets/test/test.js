@@ -163,6 +163,34 @@ function saveWatchlist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(symbols));
 }
 
+// ==========================================
+// WATCHLIST SORTIEREN
+// ==========================================
+
+function moveSymbol(symbol, direction) {
+
+  const index = symbols.indexOf(symbol);
+  const newIndex = index + direction;
+
+  // Prüfen, ob die neue Position gültig ist
+  if (
+    index === -1 ||
+    newIndex < 0 ||
+    newIndex >= symbols.length
+  ) {
+    return;
+  }
+
+  // Positionen tauschen
+  [symbols[index], symbols[newIndex]] =
+    [symbols[newIndex], symbols[index]];
+
+  // Neue Reihenfolge speichern
+  saveWatchlist();
+
+  // Charts neu anzeigen
+  renderCharts();
+}
 
 // TradingView-Widget erstellen
 
@@ -177,6 +205,47 @@ function createChart(symbol) {
   const title = document.createElement("h2");
   title.textContent = symbol;
 
+  // Container für die Aktionsbuttons
+
+const actions = document.createElement("div");
+actions.className = "chart-actions";
+
+// Nach oben verschieben
+
+const upButton = document.createElement("button");
+upButton.type = "button";
+upButton.className = "move-chart";
+upButton.textContent = "⬆️";
+upButton.title = "Nach oben verschieben";
+upButton.setAttribute(
+  "aria-label",
+  symbol + " nach oben verschieben"
+);
+
+upButton.disabled = symbols.indexOf(symbol) === 0;
+
+upButton.addEventListener("click", () => {
+  moveSymbol(symbol, -1);
+});
+
+// Nach unten verschieben
+
+const downButton = document.createElement("button");
+downButton.type = "button";
+downButton.className = "move-chart";
+downButton.textContent = "⬇️";
+downButton.title = "Nach unten verschieben";
+downButton.setAttribute(
+  "aria-label",
+  symbol + " nach unten verschieben"
+);
+
+downButton.disabled =
+  symbols.indexOf(symbol) === symbols.length - 1;
+
+downButton.addEventListener("click", () => {
+  moveSymbol(symbol, 1);
+});
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.className = "remove-chart";
@@ -188,7 +257,9 @@ function createChart(symbol) {
     renderCharts();
   });
 
-  header.append(title, removeButton);
+  actions.append(upButton, downButton, removeButton);
+
+header.append(title, actions);
 
   const container = document.createElement("div");
   container.className = "tradingview-widget-container";
