@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Finanzmärkte | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="markets.css">
+
+  <script src="markets.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <div class="logo">◈ cziurlok.eu</div>
+
+      <a class="back-link" href="../">
+        ← Dashboard
+      </a>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+
+        <span class="subtitle">FINANCIAL DASHBOARD</span>
+
+        <h1>📈 Meine Finanzmärkte</h1>
+
+        <p>
+          Verfolge deine Lieblingsmärkte
+          und erstelle deine persönliche Watchlist.
+        </p>
+
+      </section>
+
+      <section class="markets-panel">
+
+        <div class="markets-toolbar">
+
+          <div>
+            <h2>Meine Watchlist</h2>
+            <p>Deine ausgewählten Finanzwerte</p>
+          </div>
+
+          <button id="refresh-markets" type="button">
+            🔄 Aktualisieren
+          </button>
+
+        </div>
+
+        <form id="market-search-form">
+
+          <label for="market-search">
+            Kryptowährung hinzufügen
+          </label>
+
+          <div class="market-search-row">
+
+            <input
+              type="text"
+              id="market-search"
+              placeholder="z. B. bitcoin, ethereum, solana"
+              required
+            >
+
+            <button type="submit">
+              ➕ Hinzufügen
+            </button>
+
+          </div>
+
+        </form>
+
+        <p id="market-message" aria-live="polite"></p>
+
+        <div id="watchlist" class="watchlist">
+          <p>Watchlist wird geladen...</p>
+        </div>
+
+        <p class="market-source">
+          Kursdaten: CoinGecko ·
+          Kurse können verzögert sein.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Persönliches Finanzdashboard
+    </footer>
+
+  </div>
+
+</body>
+</html>
