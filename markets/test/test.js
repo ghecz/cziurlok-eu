@@ -44,6 +44,119 @@ function loadWatchlist() {
   }
 }
 
+// ==========================================
+// SUCHKATALOG
+// ==========================================
+
+const symbolCatalog = [
+
+  // Kryptowährungen
+
+  {
+    name: "Bitcoin",
+    symbol: "BITSTAMP:BTCUSD",
+    category: "Krypto",
+    keywords: "btc"
+  },
+  {
+    name: "Ethereum",
+    symbol: "BITSTAMP:ETHUSD",
+    category: "Krypto",
+    keywords: "eth ether"
+  },
+  {
+    name: "Solana",
+    symbol: "COINBASE:SOLUSD",
+    category: "Krypto",
+    keywords: "sol"
+  },
+  {
+    name: "Dogecoin",
+    symbol: "COINBASE:DOGEUSD",
+    category: "Krypto",
+    keywords: "doge"
+  },
+
+  // Aktien
+
+  {
+    name: "Apple",
+    symbol: "NASDAQ:AAPL",
+    category: "Aktie",
+    keywords: "iphone"
+  },
+  {
+    name: "Microsoft",
+    symbol: "NASDAQ:MSFT",
+    category: "Aktie",
+    keywords: "windows azure"
+  },
+  {
+    name: "NVIDIA",
+    symbol: "NASDAQ:NVDA",
+    category: "Aktie",
+    keywords: "gpu ai"
+  },
+  {
+    name: "Tesla",
+    symbol: "NASDAQ:TSLA",
+    category: "Aktie",
+    keywords: "elektroauto"
+  },
+  {
+    name: "Amazon",
+    symbol: "NASDAQ:AMZN",
+    category: "Aktie",
+    keywords: "aws"
+  },
+  {
+    name: "Alphabet / Google",
+    symbol: "NASDAQ:GOOGL",
+    category: "Aktie",
+    keywords: "google"
+  },
+  {
+    name: "SAP",
+    symbol: "XETR:SAP",
+    category: "Aktie",
+    keywords: "deutschland software"
+  },
+  {
+    name: "Siemens",
+    symbol: "XETR:SIE",
+    category: "Aktie",
+    keywords: "deutschland industrie"
+  },
+
+  // ETFs
+
+  {
+    name: "SPDR S&P 500 ETF",
+    symbol: "AMEX:SPY",
+    category: "ETF",
+    keywords: "sp500 usa"
+  },
+  {
+    name: "Invesco QQQ",
+    symbol: "NASDAQ:QQQ",
+    category: "ETF",
+    keywords: "nasdaq 100"
+  },
+  {
+    name: "Vanguard FTSE All-World",
+    symbol: "XETR:VWCE",
+    category: "ETF",
+    keywords: "all world vanguard"
+  },
+  {
+    name: "iShares Core MSCI World",
+    symbol: "XETR:EUNL",
+    category: "ETF",
+    keywords: "msci world ishares"
+  }
+
+];
+
 let symbols = loadWatchlist();
 
 function saveWatchlist() {
@@ -129,6 +242,108 @@ function renderCharts() {
   }
 }
 
+// ==========================================
+// INTELLIGENTE SUCHE
+// ==========================================
+
+const searchResults =
+  document.getElementById("search-results");
+
+let selectedSymbol = null;
+
+function searchSymbols(query) {
+
+  const term = query.trim().toLowerCase();
+
+  if (term.length < 2) {
+    return [];
+  }
+
+  return symbolCatalog.filter(item => {
+
+    const searchable =
+      `${item.name} ${item.symbol} ` +
+      `${item.category} ${item.keywords}`;
+
+    return searchable.toLowerCase().includes(term);
+
+  }).slice(0, 8);
+}
+
+
+// Suchvorschläge anzeigen
+
+function showSearchResults() {
+
+  const query = symbolInput.value.trim();
+
+  selectedSymbol = null;
+  searchResults.replaceChildren();
+
+  if (query.length < 2) {
+    return;
+  }
+
+  const matches = searchSymbols(query);
+
+  if (matches.length === 0) {
+
+    const empty = document.createElement("div");
+    empty.className = "search-empty";
+
+    empty.textContent =
+      "Kein Treffer im Katalog. " +
+      "Du kannst weiterhin EXCHANGE:SYMBOL eingeben.";
+
+    searchResults.appendChild(empty);
+    return;
+  }
+
+  for (const item of matches) {
+
+    const result = document.createElement("button");
+
+    result.type = "button";
+    result.className = "search-result";
+
+    const info = document.createElement("span");
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const symbol = document.createElement("small");
+    symbol.textContent = item.symbol;
+
+    info.append(name, symbol);
+
+    const category = document.createElement("span");
+    category.className = "search-category";
+    category.textContent = item.category;
+
+    result.append(info, category);
+
+    result.addEventListener("click", () => {
+
+      selectedSymbol = item.symbol;
+      symbolInput.value = item.name;
+
+      searchResults.replaceChildren();
+
+      message.textContent =
+        item.name + " ausgewählt. " +
+        "Klicke auf Hinzufügen.";
+
+    });
+
+    searchResults.appendChild(result);
+  }
+}
+
+
+// Während der Eingabe suchen
+
+symbolInput.addEventListener("input", showSearchResults);
+
 
 // Neues Symbol hinzufügen
 
@@ -136,7 +351,17 @@ addForm.addEventListener("submit", event => {
 
   event.preventDefault();
 
-  const symbol = symbolInput.value.trim().toUpperCase();
+  const query = symbolInput.value.trim();
+
+const catalogMatch = symbolCatalog.find(item =>
+  item.name.toLowerCase() === query.toLowerCase() ||
+  item.symbol.toLowerCase() === query.toLowerCase()
+);
+
+const symbol =
+  selectedSymbol ||
+  catalogMatch?.symbol ||
+  query.toUpperCase();
 
   if (!/^[A-Z0-9_.-]+:[A-Z0-9_.-]+$/.test(symbol)) {
     message.textContent =
@@ -160,8 +385,10 @@ addForm.addEventListener("submit", event => {
   saveWatchlist();
 
   symbolInput.value = "";
+    selectedSymbol = null;
+    searchResults.replaceChildren();
 
-  renderCharts();
+renderCharts();
 });
 
 
