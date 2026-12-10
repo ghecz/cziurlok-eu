@@ -528,7 +528,4 @@ footer {
   }
 
 }
-  .clock-card #clock {
-    font-size: clamp(32px, 9vw, 48px);
-  }
-}
+
