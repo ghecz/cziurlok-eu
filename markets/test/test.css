@@ -159,3 +159,50 @@
   padding: 12px;
   color: #9aa8bb;
 }
+/* ================================= */
+/* WATCHLIST-SORTIERUNG              */
+/* ================================= */
+
+.chart-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.move-chart {
+  background: transparent;
+  border: 1px solid #697489;
+  color: #e8edf6;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.move-chart:hover:not(:disabled) {
+  background: #364153;
+  border-color: #eab308;
+}
+
+.move-chart:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .chart-header {
+    flex-wrap: wrap;
+  }
+
+  .chart-actions {
+    margin-left: auto;
+  }
+
+  .move-chart {
+    padding: 10px;
+  }
+
+}
