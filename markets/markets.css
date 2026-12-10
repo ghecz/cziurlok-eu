@@ -197,3 +197,28 @@
   }
 
 }
+/* Kleine Kursgraphen */
+
+.market-sparkline {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: 60px;
+  margin-top: 12px;
+  margin-left: auto;
+}
+
+.market-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .market-sparkline {
+    width: 130px;
+    height: 50px;
+  }
+
+}
