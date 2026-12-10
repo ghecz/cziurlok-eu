@@ -194,6 +194,12 @@ function renderWatchlist(coins) {
     }
 
     values.append(price, change);
+    if (coin?.sparkline_in_7d?.price) {
+      const chart = createSparkline(
+        coin.sparkline_in_7d.price
+      );
+      values.appendChild(chart);
+    }
 
     const removeButton = document.createElement("button");
     removeButton.className = "remove-market";
@@ -242,7 +248,8 @@ async function loadMarkets(force = false) {
       API + "/coins/markets" +
       "?vs_currency=eur" +
       "&ids=" + encodeURIComponent(ids) +
-      "&price_change_percentage=24h";
+      "&price_change_percentage=24h" +
+      "&sparkline=true";
 
     const response = await fetch(url);
 
