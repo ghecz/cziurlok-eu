@@ -238,3 +238,57 @@ footer {
     font-size: clamp(26px, 8vw, 38px);
   }
 }
+/* Währungsrechner */
+
+.card label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #697489;
+  background: #ffffff;
+  color: #172033;
+  font-size: 16px;
+}
+
+.dark .card input,
+.dark .card select {
+  background: #283244;
+  color: #ffffff;
+}
+
+#convert-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  background: #eab308;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#convert-button:hover {
+  background: #facc15;
+}
+
+#conversion-result {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #16a36b;
+  overflow-wrap: anywhere;
+}
+
+#exchange-date {
+  display: block;
+  margin-top: 10px;
+}
