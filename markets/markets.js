@@ -62,6 +62,75 @@ function formatPrice(value) {
   }).format(value);
 }
 
+// ==========================================
+// KLEINE KURSGRAPHEN
+// ==========================================
+
+function createSparkline(prices) {
+
+  if (!Array.isArray(prices) || prices.length < 2) {
+    return document.createElement("span");
+  }
+
+  const values = prices.filter(Number.isFinite);
+
+  if (values.length < 2) {
+    return document.createElement("span");
+  }
+
+  const width = 160;
+  const height = 60;
+  const padding = 5;
+
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+
+  const points = values.map((price, index) => {
+
+    const x =
+      padding +
+      (index / (values.length - 1)) *
+      (width - padding * 2);
+
+    const y =
+      height - padding -
+      ((price - min) / range) *
+      (height - padding * 2);
+
+    return `${x},${y}`;
+
+  }).join(" ");
+
+  const rising = values.at(-1) >= values[0];
+
+  const color = rising ? "#24dc98" : "#ff6b6b";
+
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  const svg = document.createElementNS(svgNS, "svg");
+
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("class", "market-sparkline");
+  svg.setAttribute("role", "img");
+  svg.setAttribute(
+    "aria-label",
+    "Kursverlauf der letzten sieben Tage"
+  );
+
+  const line = document.createElementNS(svgNS, "polyline");
+
+  line.setAttribute("points", points);
+  line.setAttribute("fill", "none");
+  line.setAttribute("stroke", color);
+  line.setAttribute("stroke-width", "2.5");
+  line.setAttribute("stroke-linecap", "round");
+  line.setAttribute("stroke-linejoin", "round");
+
+  svg.appendChild(line);
+
+  return svg;
+}
 
 // ==========================================
 // WATCHLIST ANZEIGEN
