@@ -109,3 +109,53 @@
     flex-direction: column;
   }
 }
+/* ============================= */
+/* INTELLIGENTE SYMBOLSUCHE      */
+/* ============================= */
+
+.search-results {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.search-result {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid #344054;
+  border-radius: 8px;
+  background: #283244;
+  color: #e8edf6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: #364153;
+  border-color: #eab308;
+}
+
+.search-result strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.search-result small {
+  color: #9aa8bb;
+}
+
+.search-category {
+  color: #eab308;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 12px;
+  color: #9aa8bb;
+}
