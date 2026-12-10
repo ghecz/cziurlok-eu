@@ -209,7 +209,6 @@ function createChart(symbol) {
     width: "100%",
     height: 260,
     locale: "de",
-    dateRange: "1M",
     colorTheme: "dark",
     isTransparent: true,
     autosize: false
