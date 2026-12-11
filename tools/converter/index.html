@@ -1,1 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IPv4 Converter | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script src="../../theme.js" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="converter.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">🏠 Dashboard</a>
+        <a href="/markets/" class="nav-link">📈 Finanzmärkte</a>
+        <a href="/tools/" class="nav-link active">🌐 Netzwerktools</a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <span class="subtitle">NETWORK ENGINEER TOOLKIT</span>
+
+        <h1>🔢 IPv4 Converter</h1>
+
+        <p>
+          Konvertiere IPv4-Adressen zwischen
+          Dezimal-, Binär- und Hexadezimaldarstellung.
+        </p>
+      </section>
+
+      <section class="card converter-card">
+
+        <h2>IP-Adresse konvertieren</h2>
+
+        <form id="converter-form">
+
+          <label for="input-format">Eingabeformat</label>
+
+          <select id="input-format">
+            <option value="ipv4">IPv4-Adresse</option>
+            <option value="binary">Binär (32 Bit)</option>
+            <option value="hex">Hexadezimal</option>
+            <option value="decimal">Dezimal (32-Bit-Zahl)</option>
+          </select>
+
+          <label for="converter-input">Eingabewert</label>
+
+          <input
+            type="text"
+            id="converter-input"
+            value="192.168.1.1"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+
+          <button type="submit" id="converter-button">
+            🔄 Konvertieren
+          </button>
+
+        </form>
+
+        <p id="converter-error" role="alert"></p>
+
+      </section>
+
+      <section class="card converter-results">
+
+        <h2>Ergebnisse</h2>
+
+        <div id="converter-output"></div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Network Engineer Toolkit
+    </footer>
+
+  </div>
+
+</body>
+</html>
 
