@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>IPv4 Subnet Calculator | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script src="../../theme.js" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="subnet.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+        <a href="/tools/" class="nav-link active">
+          🌐 Netzwerktools
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <span class="subtitle">NETWORK ENGINEER TOOLKIT</span>
+
+        <h1>🧮 IPv4 Subnet Calculator</h1>
+
+        <p>
+          Berechne Subnetzmasken, Netzadressen,
+          Broadcast-Adressen und Hostbereiche.
+        </p>
+      </section>
+
+      <section class="card subnet-calculator">
+
+        <h2>Subnetz berechnen</h2>
+
+        <form id="subnet-form">
+
+          <label for="ip-address">IPv4-Adresse</label>
+
+          <input
+            type="text"
+            id="ip-address"
+            value="192.168.10.45"
+            placeholder="192.168.1.1"
+            required
+          >
+
+          <label for="cidr-prefix">CIDR-Präfix</label>
+
+          <select id="cidr-prefix"></select>
+
+          <button type="submit" id="calculate-button">
+            🧮 Berechnen
+          </button>
+
+        </form>
+
+        <p id="subnet-error" role="alert"></p>
+
+      </section>
+
+      <section class="card subnet-results">
+
+        <h2>Ergebnisse</h2>
+
+        <div id="subnet-output">
+          Gib eine IP-Adresse und ein Präfix ein.
+        </div>
+
+      </section>
+
+      <section class="card subnet-binary">
+
+        <h2>Binärdarstellung</h2>
+
+        <p>
+          Netzwerkbits und Hostbits deiner IPv4-Adresse.
+        </p>
+
+        <div id="binary-output"></div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Network Engineer Toolkit
+    </footer>
+
+  </div>
+
+</body>
+</html>
