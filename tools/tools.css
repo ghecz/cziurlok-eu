@@ -52,3 +52,118 @@
   }
 
 }
+/* ============================= */
+/* IPv4 SUBNET CALCULATOR        */
+/* ============================= */
+
+.subnet-calculator,
+.subnet-results,
+.subnet-binary {
+  margin-bottom: 20px;
+}
+
+#subnet-form {
+  display: grid;
+  gap: 12px;
+}
+
+#subnet-form input,
+#subnet-form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #697489;
+  background: #ffffff;
+  color: #172033;
+  font-size: 16px;
+}
+
+.dark #subnet-form input,
+.dark #subnet-form select {
+  background: #283244;
+  color: #ffffff;
+}
+
+#calculate-button {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #eab308;
+  color: #111111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#calculate-button:hover {
+  background: #facc15;
+}
+
+#subnet-error {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* Ergebnisse */
+
+.subnet-result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px;
+  border-bottom: 1px solid #344054;
+}
+
+.subnet-result-row strong {
+  color: #24dc98;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Binärdarstellung */
+
+#binary-output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: monospace;
+  font-size: 17px;
+}
+
+.binary-bit {
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+.network-bit {
+  background: #16865d;
+  color: white;
+}
+
+.host-bit {
+  background: #344054;
+  color: white;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .subnet-result-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .subnet-result-row strong {
+    text-align: left;
+  }
+
+  #binary-output {
+    font-size: 13px;
+  }
+
+  .binary-bit {
+    padding: 5px;
+  }
+
+}
