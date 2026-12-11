@@ -393,3 +393,142 @@
   }
 
 }
+/* ============================= */
+/* PORT & PROTOCOL LOOKUP        */
+/* ============================= */
+
+.ports-panel,
+.ports-info {
+  margin-bottom: 20px;
+}
+
+.ports-panel label {
+  display: block;
+  margin: 16px 0 8px;
+}
+
+#port-search,
+#port-filter {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #697489;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  font-size: 16px;
+}
+
+.dark #port-search,
+.dark #port-filter {
+  background: #283244;
+  color: #ffffff;
+}
+
+#port-count {
+  margin-top: 18px;
+  color: #526075;
+}
+
+.dark #port-count {
+  color: #9aa8bb;
+}
+
+.ports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.port-item {
+  background: #ffffff;
+  border: 1px solid #d7dfea;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.dark .port-item {
+  background: #1c2534;
+  border-color: #344054;
+}
+
+.port-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.port-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.port-number {
+  margin: 12px 0;
+  color: #16865d;
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.dark .port-number {
+  color: #24dc98;
+}
+
+.port-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #e8edf5;
+  color: #172033;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.dark .port-badge {
+  background: #283244;
+  color: #e8edf6;
+}
+
+.port-description {
+  line-height: 1.6;
+  color: #526075;
+}
+
+.dark .port-description {
+  color: #9aa8bb;
+}
+
+.favorite-button {
+  border: 1px solid #697489;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.favorite-button:hover,
+.favorite-button:focus-visible {
+  border-color: #eab308;
+}
+
+.ports-info a {
+  color: #b58a00;
+}
+
+.dark .ports-info a {
+  color: #facc15;
+}
+
+@media (max-width: 650px) {
+  .ports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .port-item {
+    padding: 17px;
+  }
+}
