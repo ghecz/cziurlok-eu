@@ -206,3 +206,64 @@
   }
 
 }
+/* ================================= */
+/* LIGHT MODE - FINANZMARKTSEITE     */
+/* ================================= */
+
+/* Watchlist-Bereich */
+
+body:not(.dark) .watchlist-controls {
+  background: #ffffff;
+  border-color: #d7dfea;
+  color: #172033;
+}
+
+/* Überschriften und Beschriftungen */
+
+body:not(.dark) .watchlist-controls h2,
+body:not(.dark) .watchlist-controls label {
+  color: #172033;
+}
+
+/* Suchfeld */
+
+body:not(.dark) #symbol-input {
+  background: #ffffff;
+  color: #172033;
+  border-color: #d7dfea;
+}
+
+/* Statusmeldungen */
+
+body:not(.dark) #watchlist-message {
+  color: #526075;
+}
+
+/* Suchvorschläge */
+
+body:not(.dark) .search-result {
+  background: #f0f3f8;
+  color: #172033;
+  border-color: #d7dfea;
+}
+
+body:not(.dark) .search-result:hover {
+  background: #e8edf5;
+  border-color: #eab308;
+}
+
+body:not(.dark) .search-result small,
+body:not(.dark) .search-empty {
+  color: #526075;
+}
+
+/* Sortierbuttons */
+
+body:not(.dark) .move-chart {
+  color: #172033;
+  border-color: #d7dfea;
+}
+
+body:not(.dark) .move-chart:hover:not(:disabled) {
+  background: #e8edf5;
+}
