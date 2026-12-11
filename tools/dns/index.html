@@ -1,1 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>DNS Lookup | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script src="../../theme.js" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="dns.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+        <a href="/tools/" class="nav-link active">
+          🌐 Netzwerktools
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+
+        <span class="subtitle">
+          NETWORK ENGINEER TOOLKIT
+        </span>
+
+        <h1>🌐 DNS Lookup</h1>
+
+        <p>
+          Analysiere DNS-Einträge beliebiger Domains
+          mit DNS over HTTPS.
+        </p>
+
+      </section>
+
+      <!-- DNS-ABFRAGE -->
+
+      <section class="card dns-card">
+
+        <h2>DNS-Abfrage</h2>
+
+        <form id="dns-form">
+
+          <label for="dns-domain">
+            Domain oder IP-Adresse
+          </label>
+
+          <input
+            type="text"
+            id="dns-domain"
+            value="cziurlok.eu"
+            placeholder="example.com"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+
+          <label for="dns-type">
+            DNS Record Type
+          </label>
+
+          <select id="dns-type">
+
+            <option value="A">A</option>
+            <option value="AAAA">AAAA</option>
+            <option value="MX">MX</option>
+            <option value="TXT">TXT</option>
+            <option value="CNAME">CNAME</option>
+            <option value="NS">NS</option>
+            <option value="SOA">SOA</option>
+            <option value="PTR">PTR</option>
+
+          </select>
+
+          <button type="submit" id="dns-button">
+            🔍 DNS abfragen
+          </button>
+
+        </form>
+
+        <p id="dns-error" role="alert"></p>
+
+      </section>
+
+      <!-- DNS-ERGEBNISSE -->
+
+      <section class="card dns-results">
+
+        <h2>DNS-Ergebnisse</h2>
+
+        <div id="dns-status" aria-live="polite">
+          Bereit für DNS-Abfrage.
+        </div>
+
+        <div class="dns-table-wrapper">
+
+          <table class="dns-table">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Typ</th>
+                <th>TTL</th>
+                <th>Wert</th>
+              </tr>
+            </thead>
+
+            <tbody id="dns-output"></tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- DNS-INFORMATIONEN -->
+
+      <section class="card dns-info">
+
+        <h2>Abfrageinformationen</h2>
+
+        <div id="dns-details">
+          Noch keine Abfrage durchgeführt.
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Network Engineer Toolkit
+    </footer>
+
+  </div>
+
+</body>
+</html>
