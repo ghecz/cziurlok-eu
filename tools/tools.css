@@ -261,3 +261,135 @@
   }
 
 }
+/* ============================= */
+/* DNS LOOKUP                    */
+/* ============================= */
+
+.dns-card,
+.dns-results,
+.dns-info {
+  margin-bottom: 20px;
+}
+
+/* Formular */
+
+#dns-form {
+  display: grid;
+  gap: 12px;
+}
+
+#dns-form input,
+#dns-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #697489;
+  background: #ffffff;
+  color: #172033;
+  font-size: 16px;
+}
+
+.dark #dns-form input,
+.dark #dns-form select {
+  background: #283244;
+  color: #ffffff;
+}
+
+#dns-button {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #eab308;
+  color: #111111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#dns-button:hover {
+  background: #facc15;
+}
+
+#dns-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#dns-error {
+  color: #d64545;
+  font-weight: bold;
+}
+
+/* Ergebnistabelle */
+
+.dns-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.dns-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dns-table th {
+  text-align: left;
+  padding: 14px;
+  background: #e8edf5;
+  border-bottom: 1px solid #697489;
+}
+
+.dark .dns-table th {
+  background: #283244;
+}
+
+.dns-table td {
+  padding: 14px;
+  border-bottom: 1px solid #697489;
+  vertical-align: top;
+}
+
+.dns-table td:last-child {
+  font-family: monospace;
+  color: #16865d;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dark .dns-table td:last-child {
+  color: #24dc98;
+}
+
+/* Status und Informationen */
+
+#dns-status {
+  color: #526075;
+  margin-top: 10px;
+}
+
+.dark #dns-status {
+  color: #9aa8bb;
+}
+
+#dns-details {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .dns-table {
+    font-size: 12px;
+  }
+
+  .dns-table th,
+  .dns-table td {
+    padding: 10px;
+  }
+
+}
