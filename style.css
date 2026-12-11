@@ -485,14 +485,14 @@ footer {
 
 .finance-preview-widget {
   width: 100%;
-  height: 140px;
+  height: 220px;
   overflow: hidden;
 }
 
 .finance-preview-widget
 .tradingview-widget-container__widget {
   width: 100%;
-  height: 140px;
+  height: 220px;
 }
 
 #market-preview-status {
@@ -505,7 +505,7 @@ footer {
 @media (max-width: 650px) {
 
   .finance-preview-widget {
-    height: 140px;
+    height: 220px;
   }
 
 }
