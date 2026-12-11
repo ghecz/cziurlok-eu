@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Port Lookup | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script src="../../theme.js" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="ports.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+        <a href="/tools/" class="nav-link active">
+          🌐 Netzwerktools
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <span class="subtitle">NETWORK ENGINEER TOOLKIT</span>
+
+        <h1>🔌 Port & Protocol Lookup</h1>
+
+        <p>
+          Durchsuche häufig verwendete Netzwerkports,
+          Dienste und IP-Protokollnummern.
+        </p>
+      </section>
+
+      <section class="card ports-panel">
+
+        <h2>Port oder Protokoll suchen</h2>
+
+        <label for="port-search">Suchbegriff</label>
+
+        <input
+          type="search"
+          id="port-search"
+          placeholder="z. B. 443, BGP, OSPF, SSH ..."
+          autocomplete="off"
+        >
+
+        <label for="port-filter">Kategorie</label>
+
+        <select id="port-filter">
+          <option value="all">Alle</option>
+          <option value="TCP">TCP</option>
+          <option value="UDP">UDP</option>
+          <option value="IP">IP-Protokolle</option>
+          <option value="favorites">⭐ Favoriten</option>
+        </select>
+
+        <p id="port-count" aria-live="polite"></p>
+
+      </section>
+
+      <section class="ports-grid" id="ports-output"
+               aria-label="Suchergebnisse">
+      </section>
+
+      <section class="card ports-info">
+
+        <h2>💡 Gut zu wissen</h2>
+
+        <p>
+          TCP und UDP verwenden Portnummern
+          zwischen 0 und 65535.
+        </p>
+
+        <p>
+          OSPF, GRE und ESP verwenden dagegen
+          IP-Protokollnummern und keine
+          TCP-/UDP-Ports.
+        </p>
+
+        <p>
+          Die Einträge sind eine Auswahl häufig
+          verwendeter Dienste, keine Live-Portprüfung.
+        </p>
+
+        <p>
+          Quellen:
+          <a href="https://www.iana.org/assignments/service-names-port-numbers/"
+             target="_blank" rel="noopener noreferrer">
+            IANA Port Registry
+          </a>
+          ·
+          <a href="https://www.iana.org/assignments/protocol-numbers/"
+             target="_blank" rel="noopener noreferrer">
+            IANA Protocol Numbers
+          </a>
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Network Engineer Toolkit
+    </footer>
+
+  </div>
+
+</body>
+</html>
