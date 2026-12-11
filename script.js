@@ -109,7 +109,6 @@ const weatherCity = document.getElementById("weather-city");
 const weatherButton = document.getElementById("weather-button");
 const weatherStatus = document.getElementById("weather-status");
 
-
 // Wettercode in Text und Symbol umwandeln
 
 function getWeatherInfo(code) {
@@ -134,7 +133,6 @@ function getWeatherInfo(code) {
 
   return ["🌤️", "Wetter"];
 }
-
 
 // Wetterdaten abrufen
 
@@ -169,7 +167,6 @@ async function loadWeather(city) {
     const latitude = location.latitude;
     const longitude = location.longitude;
 
-
     // Wetterdaten abrufen
 
     const weatherURL =
@@ -199,7 +196,6 @@ async function loadWeather(city) {
     const [icon, description] =
       getWeatherInfo(current.weather_code);
 
-
     // Werte anzeigen
 
     document.getElementById("weather-icon").textContent =
@@ -227,7 +223,6 @@ async function loadWeather(city) {
       "📍 " + location.name +
       ", " + location.country;
 
-
     // Standort speichern
 
     localStorage.setItem("weatherCity", city);
@@ -247,7 +242,6 @@ async function loadWeather(city) {
 
 }
 
-
 // Suche über Button oder Enter
 
 weatherForm.addEventListener("submit", function(event) {
@@ -265,7 +259,6 @@ weatherForm.addEventListener("submit", function(event) {
   loadWeather(city);
 
 });
-
 
 // Gespeicherten Standort laden
 
@@ -292,7 +285,6 @@ const financeStatus =
   document.getElementById("market-preview-status");
 
 const financeStorageKey = "tradingViewWatchlist";
-
 
 // Watchlist laden
 
@@ -334,7 +326,6 @@ function getFinanceWatchlist() {
 
 }
 
-
 // Kompakten TradingView-Chart erstellen
 
 function createFinancePreview(symbol) {
@@ -366,7 +357,7 @@ function createFinancePreview(symbol) {
 
     symbol: symbol,
     width: "100%",
-    height: 140,
+    height: 220,
     locale: "de",
     colorTheme: "dark",
     isTransparent: true,
@@ -379,7 +370,6 @@ function createFinancePreview(symbol) {
 
   return item;
 }
-
 
 // Vorschau anzeigen
 
@@ -411,9 +401,7 @@ function loadFinancePreview() {
     "Deine ersten " +
     symbols.length +
     " Watchlist-Werte";
-
 }
-
 
 // Vorschau beim Laden erstellen
 
