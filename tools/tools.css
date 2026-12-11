@@ -1,1 +1,54 @@
+/* ============================= */
+/* NETWORK TOOLKIT               */
+/* ============================= */
 
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tool-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.tool-card h2 {
+  margin-bottom: 12px;
+}
+
+.tool-card p {
+  flex-grow: 1;
+  margin-bottom: 25px;
+}
+
+/* Noch nicht verfügbare Tools */
+
+.coming-soon {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #e8edf5;
+  color: #526075;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dark .coming-soon {
+  background: #283244;
+  color: #9aa8bb;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .tool-icon {
+    font-size: 30px;
+  }
+
+  .tool-card {
+    padding: 22px;
+  }
+
+}
