@@ -338,7 +338,7 @@ function createFinancePreview(symbol) {
   title.textContent = symbol;
 
   const container = document.createElement("div");
-  container.className = "finance-preview-widget";
+  container.className = "tradingview-widget-container finance-preview-widget";
 
   const widget = document.createElement("div");
   widget.className =
@@ -406,43 +406,3 @@ function loadFinancePreview() {
 // Vorschau beim Laden erstellen
 
 loadFinancePreview();
-// ==========================================
-// MOBILE NAVIGATION
-// ==========================================
-
-const menuToggle = document.getElementById("menu-toggle");
-const navigation = document.getElementById("main-navigation");
-
-menuToggle.addEventListener("click", function() {
-
-  const isOpen = navigation.classList.toggle("open");
-
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(isOpen)
-  );
-
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Menü schließen" : "Menü öffnen"
-  );
-
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
-
-// Menü nach Auswahl schließen
-
-navigation.querySelectorAll("a").forEach(link => {
-
-  link.addEventListener("click", function() {
-
-    navigation.classList.remove("open");
-
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Menü öffnen");
-    menuToggle.textContent = "☰";
-
-  });
-
-});
