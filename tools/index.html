@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Network Toolkit | cziurlok.eu</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tools.css">
+
+  <script src="../theme.js" defer></script>
+  <script src="../navigation.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+        <a href="/tools/" class="nav-link active">
+          🌐 Netzwerktools
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+
+        <span class="subtitle">NETWORK ENGINEER TOOLKIT</span>
+
+        <h1>🌐 Netzwerktools</h1>
+
+        <p>
+          Praktische Werkzeuge für Netzwerktechnik,
+          Troubleshooting und Subnetting.
+        </p>
+
+      </section>
+
+      <section class="dashboard">
+
+        <!-- SUBNETZRECHNER -->
+
+        <article class="card tool-card">
+          <div class="tool-icon">🧮</div>
+          <h2>IPv4 Subnet Calculator</h2>
+
+          <p>
+            Berechne Netzadressen, Broadcast,
+            Subnetzmasken und Hostbereiche.
+          </p>
+
+          <a href="subnet/" class="market-link">
+            Tool öffnen →
+          </a>
+        </article>
+
+        <!-- DNS LOOKUP -->
+
+        <article class="card tool-card">
+          <div class="tool-icon">🌐</div>
+          <h2>DNS Lookup</h2>
+
+          <p>
+            Prüfe DNS-Einträge wie A, AAAA,
+            MX, TXT, CNAME und NS.
+          </p>
+
+          <span class="coming-soon">In Vorbereitung</span>
+        </article>
+
+        <!-- IP CONVERTER -->
+
+        <article class="card tool-card">
+          <div class="tool-icon">🔢</div>
+          <h2>IP Converter</h2>
+
+          <p>
+            Konvertiere IPv4-Adressen in
+            Binär-, Hexadezimal- und Dezimalwerte.
+          </p>
+
+          <span class="coming-soon">In Vorbereitung</span>
+        </article>
+
+        <!-- PORT LOOKUP -->
+
+        <article class="card tool-card">
+          <div class="tool-icon">🔌</div>
+          <h2>Port Lookup</h2>
+
+          <p>
+            Suche nach TCP-/UDP-Ports,
+            Netzwerkdiensten und Protokollen.
+          </p>
+
+          <span class="coming-soon">In Vorbereitung</span>
+        </article>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Network Engineer Toolkit
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
