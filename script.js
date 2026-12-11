@@ -280,181 +280,141 @@ loadWeather(weatherCity.value.trim());
 convertButton.addEventListener("click", convertCurrency);
 
 convertCurrency();
+
 // ==========================================
-// FINANZMARKT-VORSCHAU
+// TRADINGVIEW FINANZMARKT-VORSCHAU
 // ==========================================
 
-const previewElement =
+const financePreview =
   document.getElementById("market-preview");
 
-const previewStatus =
+const financeStatus =
   document.getElementById("market-preview-status");
 
+const financeStorageKey = "tradingViewWatchlist";
 
-// Watchlist aus dem Browser laden
 
-function getPreviewWatchlist() {
+// Watchlist laden
+
+function getFinanceWatchlist() {
+
+  const defaults = [
+    "BITSTAMP:BTCUSD",
+    "NASDAQ:MSFT",
+    "AMEX:SPY"
+  ];
 
   try {
 
     const saved =
-      localStorage.getItem("marketWatchlist");
+      localStorage.getItem(financeStorageKey);
 
     if (saved === null) {
-      return ["bitcoin", "ethereum", "solana"];
+      return defaults;
     }
 
     const parsed = JSON.parse(saved);
 
     if (!Array.isArray(parsed)) {
-      return ["bitcoin", "ethereum", "solana"];
+      return defaults;
     }
 
     return [...new Set(
-      parsed.filter(id => typeof id === "string")
+      parsed.filter(symbol =>
+        typeof symbol === "string" &&
+        /^[A-Z0-9_.-]+:[A-Z0-9_.-]+$/.test(symbol)
+      )
     )].slice(0, 3);
 
-  } catch (error) {
+  } catch {
 
-    return ["bitcoin", "ethereum", "solana"];
+    return defaults;
 
   }
 
 }
 
 
-// Euro formatieren
+// Kompakten TradingView-Chart erstellen
 
-function formatPreviewPrice(value) {
+function createFinancePreview(symbol) {
 
-  return new Intl.NumberFormat("de-DE", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: value < 1 ? 6 : 2
-  }).format(value);
+  const item = document.createElement("div");
+  item.className = "finance-preview-item";
 
+  const title = document.createElement("div");
+  title.className = "finance-preview-title";
+  title.textContent = symbol;
+
+  const container = document.createElement("div");
+  container.className = "finance-preview-widget";
+
+  const widget = document.createElement("div");
+  widget.className =
+    "tradingview-widget-container__widget";
+
+  const script = document.createElement("script");
+
+  script.type = "text/javascript";
+  script.async = true;
+
+  script.src =
+    "https://s3.tradingview.com/external-embedding/" +
+    "embed-widget-mini-symbol-overview.js";
+
+  script.textContent = JSON.stringify({
+
+    symbol: symbol,
+    width: "100%",
+    height: 140,
+    locale: "de",
+    colorTheme: "dark",
+    isTransparent: true,
+    autosize: false
+
+  });
+
+  container.append(widget, script);
+  item.append(title, container);
+
+  return item;
 }
 
 
-// Finanzmarkt-Vorschau laden
+// Vorschau anzeigen
 
-async function loadMarketPreview() {
+function loadFinancePreview() {
 
-  const watchlist = getPreviewWatchlist();
+  const symbols = getFinanceWatchlist();
 
-  previewElement.textContent =
-    "Kursdaten werden geladen...";
+  financePreview.replaceChildren();
 
-  previewStatus.textContent = "";
+  if (symbols.length === 0) {
 
-  if (watchlist.length === 0) {
-
-    previewElement.textContent =
+    financePreview.textContent =
       "Deine Watchlist ist noch leer.";
+
+    financeStatus.textContent = "";
 
     return;
   }
 
-  try {
+  for (const symbol of symbols) {
 
-    const url =
-      "https://api.coingecko.com/api/v3/coins/markets" +
-      "?vs_currency=eur" +
-      "&ids=" + encodeURIComponent(watchlist.join(",")) +
-      "&price_change_percentage=24h";
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const coins = await response.json();
-
-    if (!Array.isArray(coins)) {
-      throw new Error("Ungültige API-Antwort");
-    }
-
-    previewElement.innerHTML = "";
-
-    for (const id of watchlist) {
-
-      const coin = coins.find(item => item.id === id);
-
-      if (!coin) continue;
-
-      const row = document.createElement("div");
-      row.className = "preview-market";
-
-      const name = document.createElement("div");
-      name.className = "preview-market-name";
-      name.textContent = coin.name;
-
-      const values = document.createElement("div");
-
-      const price = document.createElement("div");
-      price.className = "preview-market-price";
-
-      price.textContent =
-        Number.isFinite(coin.current_price)
-          ? formatPreviewPrice(coin.current_price)
-          : "Kurs nicht verfügbar";
-
-      const change = document.createElement("div");
-      change.className = "preview-market-change";
-
-      const percentage =
-        coin.price_change_percentage_24h;
-
-      if (Number.isFinite(percentage)) {
-
-        change.textContent =
-          (percentage >= 0 ? "+" : "") +
-          percentage.toFixed(2) + " %";
-
-        change.classList.add(
-          percentage >= 0
-            ? "preview-positive"
-            : "preview-negative"
-        );
-
-      } else {
-
-        change.textContent = "Keine Veränderungsdaten";
-
-      }
-
-      values.append(price, change);
-      row.append(name, values);
-
-      previewElement.appendChild(row);
-
-    }
-
-    if (!previewElement.children.length) {
-      previewElement.textContent =
-        "Keine Kursdaten verfügbar.";
-    }
-
-    previewStatus.textContent =
-      "Stand: " +
-      new Date().toLocaleTimeString("de-DE");
-
-  } catch (error) {
-
-    console.error(error);
-
-    previewElement.textContent =
-      "Kursdaten momentan nicht verfügbar.";
-
-    previewStatus.textContent =
-      "Bitte später erneut versuchen.";
+    financePreview.appendChild(
+      createFinancePreview(symbol)
+    );
 
   }
+
+  financeStatus.textContent =
+    "Deine ersten " +
+    symbols.length +
+    " Watchlist-Werte";
 
 }
 
 
-// Vorschau beim Öffnen laden
+// Vorschau beim Laden erstellen
 
-loadMarketPreview();
+loadFinancePreview();
