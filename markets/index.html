@@ -16,13 +16,38 @@
   <div class="container">
 
     <header class="header">
-      <div class="logo">◈ cziurlok.eu</div>
 
-      <a href="/" class="back-link">
-        ← Zurück zum Dashboard
-      </a>
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+       aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link active">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="main-navigation">
+            ☰
+        </button>
+
+      </div>
+
     </header>
-
     <main>
 
       <section class="hero">
