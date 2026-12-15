@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Snake | cziurlok.eu</title>
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../games.css">
+  <link rel="stylesheet" href="snake.css">
+
+  <script src="../../theme.js" defer></script>
+  <script src="../../navigation.js" defer></script>
+  <script src="snake.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">
+          🏠 Dashboard
+        </a>
+
+        <a href="/markets/" class="nav-link">
+          📈 Finanzmärkte
+        </a>
+
+        <a href="/tools/" class="nav-link">
+          🌐 Netzwerktools
+        </a>
+
+        <a href="/games/" class="nav-link active">
+          🎮 Arcade
+        </a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+
+        <span class="subtitle">CZIURLOK ARCADE</span>
+
+        <h1>🐍 Snake</h1>
+
+        <p>
+          Sammle Futter, werde länger
+          und knacke deinen Highscore!
+        </p>
+
+      </section>
+
+      <section class="card snake-card">
+
+        <div class="snake-stats">
+
+          <div>
+            <span>Punkte</span>
+            <strong id="score">0</strong>
+          </div>
+
+          <div>
+            <span>Highscore</span>
+            <strong id="highscore">0</strong>
+          </div>
+
+          <div>
+            <span>Level</span>
+            <strong id="level">1</strong>
+          </div>
+
+        </div>
+
+        <div class="snake-board-wrapper">
+
+          <canvas
+            id="snake-board"
+            width="400"
+            height="400"
+            aria-label="Snake-Spielfeld">
+          </canvas>
+
+        </div>
+
+        <p id="game-status" role="status" aria-live="polite">
+          Bereit zum Spielen!
+        </p>
+
+        <div class="snake-actions">
+
+          <button id="start-button" type="button">
+            ▶️ Start
+          </button>
+
+          <button id="pause-button" type="button" disabled>
+            ⏸️ Pause
+          </button>
+
+          <button id="restart-button" type="button">
+            🔄 Neustart
+          </button>
+
+        </div>
+
+        <div class="snake-controls">
+
+          <button class="direction-button up"
+                  data-direction="up"
+                  aria-label="Nach oben">
+            ▲
+          </button>
+
+          <button class="direction-button left"
+                  data-direction="left"
+                  aria-label="Nach links">
+            ◀
+          </button>
+
+          <button class="direction-button down"
+                  data-direction="down"
+                  aria-label="Nach unten">
+            ▼
+          </button>
+
+          <button class="direction-button right"
+                  data-direction="right"
+                  aria-label="Nach rechts">
+            ▶
+          </button>
+
+        </div>
+
+        <p class="snake-hint">
+          ⌨️ Pfeiltasten / WASD · Leertaste = Pause
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Personal Arcade
+    </footer>
+
+  </div>
+
+</body>
+</html>
