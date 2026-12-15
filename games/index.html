@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Arcade | cziurlok.eu</title>
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="games.css">
+
+  <script src="../theme.js" defer></script>
+  <script src="../navigation.js" defer></script>
+</head>
+
+<body class="dark">
+
+  <div class="container">
+
+    <header class="header">
+
+      <a href="/" class="logo">◈ cziurlok.eu</a>
+
+      <nav class="navigation" id="main-navigation"
+           aria-label="Hauptnavigation">
+
+        <a href="/" class="nav-link">🏠 Dashboard</a>
+        <a href="/markets/" class="nav-link">📈 Finanzmärkte</a>
+        <a href="/tools/" class="nav-link">🌐 Netzwerktools</a>
+        <a href="/games/" class="nav-link active">🎮 Arcade</a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <button id="theme-toggle" type="button">
+          ☀️ Light Mode
+        </button>
+
+        <button id="menu-toggle" type="button"
+                aria-label="Menü öffnen"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+    <main>
+
+      <section class="hero">
+
+        <span class="subtitle">CZIURLOK ARCADE</span>
+
+        <h1>🎮 Meine Arcade</h1>
+
+        <p>
+          Kleine Browsergames zum Entspannen,
+          Ausprobieren und Highscores knacken.
+        </p>
+
+      </section>
+
+      <section class="dashboard">
+
+        <!-- SNAKE -->
+
+        <article class="card game-card">
+
+          <div class="game-icon">🐍</div>
+
+          <h2>Snake</h2>
+
+          <p>
+            Sammle Punkte, werde immer länger
+            und versuche, deinen Highscore zu schlagen.
+          </p>
+
+          <div class="game-features">
+            <span>⌨️ Tastatur</span>
+            <span>📱 Touch</span>
+            <span>🏆 Highscore</span>
+          </div>
+
+          <a href="snake/" class="market-link">
+            Spiel starten →
+          </a>
+
+        </article>
+
+        <!-- ZUKÜNFTIGE SPIELE -->
+
+        <article class="card game-card">
+
+          <div class="game-icon">🧩</div>
+
+          <h2>Weitere Spiele</h2>
+
+          <p>
+            Hier könnten später Memory,
+            Minesweeper oder andere kleine
+            Browsergames erscheinen.
+          </p>
+
+          <span class="coming-soon">
+            In Vorbereitung
+          </span>
+
+        </article>
+
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> cziurlok.eu
+      · Personal Arcade
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
