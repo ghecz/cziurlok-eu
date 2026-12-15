@@ -1,1 +1,193 @@
+/* ============================= */
+/* SNAKE GAME                    */
+/* ============================= */
 
+.snake-card {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+/* Punkteanzeige */
+
+.snake-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.snake-stats div {
+  background: #e8edf5;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.dark .snake-stats div {
+  background: #283244;
+}
+
+.snake-stats span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.snake-stats strong {
+  display: block;
+  font-size: 26px;
+  color: #16865d;
+}
+
+.dark .snake-stats strong {
+  color: #24dc98;
+}
+
+/* Spielfeld */
+
+.snake-board-wrapper {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+#snake-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #10141d;
+  border: 2px solid #344054;
+  border-radius: 10px;
+}
+
+/* Status */
+
+#game-status {
+  margin: 20px 0;
+  font-weight: bold;
+  color: #16865d;
+}
+
+.dark #game-status {
+  color: #24dc98;
+}
+
+/* Buttons */
+
+.snake-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.snake-actions button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #eab308;
+  color: #111111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.snake-actions button:hover:not(:disabled) {
+  background: #facc15;
+}
+
+.snake-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Touch-Steuerung */
+
+.snake-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 65px);
+  grid-template-rows: repeat(2, 55px);
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.direction-button {
+  border: 1px solid #697489;
+  border-radius: 10px;
+  background: #e8edf5;
+  color: #172033;
+  font-size: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dark .direction-button {
+  background: #283244;
+  color: #ffffff;
+}
+
+.direction-button:active {
+  background: #eab308;
+  color: #111111;
+}
+
+.direction-button.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.direction-button.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.direction-button.down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.direction-button.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.snake-hint {
+  font-size: 13px;
+  color: #526075;
+}
+
+.dark .snake-hint {
+  color: #9aa8bb;
+}
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+
+  .snake-card {
+    padding: 15px;
+  }
+
+  .snake-stats {
+    gap: 6px;
+  }
+
+  .snake-stats div {
+    padding: 10px 5px;
+  }
+
+  .snake-stats strong {
+    font-size: 22px;
+  }
+
+  .snake-actions button {
+    padding: 12px;
+  }
+
+  .direction-button {
+    min-height: 55px;
+  }
+
+}
