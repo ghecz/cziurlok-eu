@@ -9,10 +9,6 @@ const converterInput = document.getElementById("converter-input");
 const converterOutput = document.getElementById("converter-output");
 const converterError = document.getElementById("converter-error");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
 // ==========================================
 // EINGABEN VERARBEITEN
 // ==========================================
@@ -111,26 +107,6 @@ function numberToHex(number) {
 }
 
 
-// Ergebniszeile erstellen
-
-function addConverterResult(label, value) {
-
-  const row = document.createElement("div");
-  row.className = "converter-result-row";
-
-  const name = document.createElement("span");
-  name.textContent = label;
-
-  const result = document.createElement("strong");
-  result.className = "converter-result-value";
-  result.textContent = value;
-
-  row.append(name, result);
-  converterOutput.appendChild(row);
-
-}
-
-
 // ==========================================
 // KONVERTIERUNG
 // ==========================================
@@ -166,12 +142,12 @@ function convertIP() {
 
     }
 
-    converterOutput.replaceChildren();
-
-    addConverterResult("IPv4", numberToIPv4(number));
-    addConverterResult("Binär", numberToBinary(number));
-    addConverterResult("Hexadezimal", numberToHex(number));
-    addConverterResult("Dezimal", String(number));
+    renderResults(converterOutput, "converter", [
+      ["IPv4", numberToIPv4(number)],
+      ["Binär", numberToBinary(number)],
+      ["Hexadezimal", numberToHex(number)],
+      ["Dezimal", String(number)]
+    ]);
 
   } catch (error) {
 

@@ -14,10 +14,6 @@ const startButton = document.getElementById("start-button");
 const pauseButton = document.getElementById("pause-button");
 const restartButton = document.getElementById("restart-button");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
 // ==========================================
 // EINSTELLUNGEN
 // ==========================================

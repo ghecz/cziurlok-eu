@@ -12,6 +12,7 @@
   <script src="watchlist.js" defer></script>
   <script src="markets.js" defer></script>
   <script src="../navigation.js" defer></script>
+  <script src="../footer.js" defer></script>
   <script src="../theme.js" defer></script>
 </head>
 
@@ -19,45 +20,24 @@
 
   <div class="container">
 
+    <!-- layout:header -->
     <header class="header">
-
       <a href="/" class="logo">◈ cziurlok.eu</a>
 
-      <nav class="navigation" id="main-navigation"
-       aria-label="Hauptnavigation">
-
-        <a href="/" class="nav-link">
-          🏠 Dashboard
-        </a>
-
-        <a href="/markets/" class="nav-link active">
-          📈 Finanzmärkte
-        </a>
-        <a href="/tools/" class="nav-link">
-          🌐 Netzwerktools
-        </a>
-        <a href="/games/" class="nav-link">
-          🎮 Arcade
-        </a>
-
+      <nav class="navigation" id="main-navigation" aria-label="Hauptnavigation">
+        <a href="/" class="nav-link">🏠 Dashboard</a>
+        <a href="/markets/" class="nav-link active">📈 Finanzmärkte</a>
+        <a href="/tools/" class="nav-link">🌐 Netzwerktools</a>
+        <a href="/games/" class="nav-link">🎮 Arcade</a>
       </nav>
 
       <div class="header-actions">
-
-        <button id="theme-toggle" type="button">
-          ☀️ Light Mode
-        </button>
-
-        <button id="menu-toggle" type="button"
-            aria-label="Menü öffnen"
-            aria-expanded="false"
-            aria-controls="main-navigation">
-            ☰
-        </button>
-
+        <button id="theme-toggle" type="button">☀️ Light Mode</button>
+        <button id="menu-toggle" type="button" aria-label="Menü öffnen"
+                aria-expanded="false" aria-controls="main-navigation">☰</button>
       </div>
-
     </header>
+    <!-- /layout:header -->
     <main>
 
       <section class="hero">
@@ -104,10 +84,11 @@
 </section>
 
     </main>
-<footer>
-      © <span id="year"></span> cziurlok.eu
-      · Persönliches Webprojekt · Nur der BVB
+    <!-- layout:footer -->
+    <footer>
+      © <span id="year"></span> cziurlok.eu · Persönliches Webprojekt · Nur der BVB
     </footer>
+    <!-- /layout:footer -->
   </div>
 
 </body>

@@ -12,9 +12,6 @@ const dnsStatus = document.getElementById("dns-status");
 const dnsDetails = document.getElementById("dns-details");
 const dnsError = document.getElementById("dns-error");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
 const DNS_API = "https://cloudflare-dns.com/dns-query";
 
 const recordTypes = {

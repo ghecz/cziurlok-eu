@@ -10,10 +10,6 @@ const subnetOutput = document.getElementById("subnet-output");
 const binaryOutput = document.getElementById("binary-output");
 const subnetError = document.getElementById("subnet-error");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
 // CIDR-Präfixe erzeugen
 
 for (let prefix = 0; prefix <= 32; prefix++) {
@@ -28,24 +24,6 @@ for (let prefix = 0; prefix <= 32; prefix++) {
   }
 
   prefixSelect.appendChild(option);
-}
-
-
-// Ergebniszeile erzeugen
-
-function addResult(label, value) {
-
-  const row = document.createElement("div");
-  row.className = "subnet-result-row";
-
-  const name = document.createElement("span");
-  name.textContent = label;
-
-  const result = document.createElement("strong");
-  result.textContent = value;
-
-  row.append(name, result);
-  subnetOutput.appendChild(row);
 }
 
 
@@ -122,17 +100,17 @@ function calculateSubnet() {
 
     }
 
-    subnetOutput.replaceChildren();
-
-    addResult("IP-Adresse", numberToIPv4(ip));
-    addResult("CIDR-Präfix", "/" + prefix);
-    addResult("Netzadresse", numberToIPv4(network));
-    addResult("Subnetzmaske", numberToIPv4(mask));
-    addResult("Wildcard-Maske", numberToIPv4(wildcard));
-    addResult("Broadcast", numberToIPv4(broadcast));
-    addResult("Erster Host", numberToIPv4(firstHost));
-    addResult("Letzter Host", numberToIPv4(lastHost));
-    addResult("Nutzbare Hosts", usableHosts.toLocaleString("de-DE"));
+    renderResults(subnetOutput, "subnet", [
+      ["IP-Adresse", numberToIPv4(ip)],
+      ["CIDR-Präfix", "/" + prefix],
+      ["Netzadresse", numberToIPv4(network)],
+      ["Subnetzmaske", numberToIPv4(mask)],
+      ["Wildcard-Maske", numberToIPv4(wildcard)],
+      ["Broadcast", numberToIPv4(broadcast)],
+      ["Erster Host", numberToIPv4(firstHost)],
+      ["Letzter Host", numberToIPv4(lastHost)],
+      ["Nutzbare Hosts", usableHosts.toLocaleString("de-DE")]
+    ]);
 
     showBinary(ip, prefix);
 
