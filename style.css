@@ -515,8 +515,16 @@ footer {
 /* NAVIGATION                    */
 /* ============================= */
 
+/* Direkt aufgerufene Navigation funktioniert auch ohne JavaScript. */
+main > #main-navigation {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
 .navigation {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }

@@ -7,13 +7,11 @@
   <title>Snake | cziurlok.eu</title>
 
   <link rel="icon" type="image/png" href="/favicon.png">
+  <script src="/layout.js" defer></script>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../games.css">
   <link rel="stylesheet" href="snake.css">
 
-  <script src="../../theme.js" defer></script>
-  <script src="../../navigation.js" defer></script>
-  <script src="../../footer.js" defer></script>
   <script src="snake.js" defer></script>
 </head>
 
@@ -21,24 +19,9 @@
 
   <div class="container">
 
-    <!-- layout:header -->
     <header class="header">
-      <a href="/" class="logo">◈ cziurlok.eu</a>
-
-      <nav class="navigation" id="main-navigation" aria-label="Hauptnavigation">
-        <a href="/" class="nav-link">🏠 Dashboard</a>
-        <a href="/markets/" class="nav-link">📈 Finanzmärkte</a>
-        <a href="/tools/" class="nav-link">🌐 Netzwerktools</a>
-        <a href="/games/" class="nav-link active">🎮 Arcade</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle" type="button">☀️ Light Mode</button>
-        <button id="menu-toggle" type="button" aria-label="Menü öffnen"
-                aria-expanded="false" aria-controls="main-navigation">☰</button>
-      </div>
+      <a class="nav-link" href="/navigation.html">Menü</a>
     </header>
-    <!-- /layout:header -->
 
     <main>
 
@@ -143,11 +126,7 @@
 
     </main>
 
-    <!-- layout:footer -->
-    <footer>
-      © <span id="year"></span> cziurlok.eu · Personal Arcade
-    </footer>
-    <!-- /layout:footer -->
+    <footer>© cziurlok.eu</footer>
 
   </div>
 
