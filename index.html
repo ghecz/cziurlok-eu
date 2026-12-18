@@ -12,6 +12,7 @@
   <script src="dashboard/weather.js" defer></script>
   <script src="dashboard/currency.js" defer></script>
   <script src="dashboard/markets.js" defer></script>
+  <script src="/dashboard/views.js" defer></script>
 </head>
 
 <body class="dark">
@@ -149,6 +150,23 @@
           <div id="conversion-result" aria-live="polite">Bereit zur Umrechnung</div>
 
           <small id="exchange-date"></small>
+        </article>
+
+        <article class="card views-card" aria-labelledby="views-title">
+          <div>
+            <h2 id="views-title">📊 Seitenaufrufe</h2>
+            <p id="views-status" role="status">Zähler wird geladen …</p>
+          </div>
+          <dl class="views-stats">
+            <div>
+              <dt>Heute</dt>
+              <dd id="views-today">–</dd>
+            </div>
+            <div>
+              <dt>Gesamt</dt>
+              <dd id="views-total">–</dd>
+            </div>
+          </dl>
         </article>
 
       </section>
