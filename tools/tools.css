@@ -2,41 +2,18 @@
 /* NETWORK TOOLKIT               */
 /* ============================= */
 
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
 .tool-icon {
   font-size: 35px;
-  margin-bottom: 15px;
-}
-
-.tool-card h2 {
-  margin-bottom: 12px;
 }
 
 .tool-card p {
-  flex-grow: 1;
   margin-bottom: 25px;
 }
 
 /* Noch nicht verfügbare Tools */
 
 .coming-soon {
-  display: inline-block;
   padding: 10px 15px;
-  background: #e8edf5;
-  color: #526075;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.dark .coming-soon {
-  background: #283244;
-  color: #9aa8bb;
 }
 
 /* Smartphone */
@@ -47,28 +24,18 @@
     font-size: 30px;
   }
 
-  .tool-card {
-    padding: 22px;
-  }
-
-}
-/* ============================= */
-/* IPv4 SUBNET CALCULATOR        */
-/* ============================= */
-
-.subnet-calculator,
-.subnet-results,
-.subnet-binary {
-  margin-bottom: 20px;
 }
 
-#subnet-form {
+/* Gemeinsame Formulare der Netzwerktools */
+
+#subnet-form,
+#converter-form,
+#dns-form {
   display: grid;
   gap: 12px;
 }
 
-#subnet-form input,
-#subnet-form select {
+:is(#subnet-form, #converter-form, #dns-form) :is(input, select) {
   width: 100%;
   padding: 12px;
   border-radius: 8px;
@@ -78,13 +45,14 @@
   font-size: 16px;
 }
 
-.dark #subnet-form input,
-.dark #subnet-form select {
+.dark :is(#subnet-form, #converter-form, #dns-form) :is(input, select) {
   background: #283244;
   color: #ffffff;
 }
 
-#calculate-button {
+#calculate-button,
+#converter-button,
+#dns-button {
   margin-top: 15px;
   padding: 14px;
   border: none;
@@ -95,8 +63,22 @@
   cursor: pointer;
 }
 
-#calculate-button:hover {
+:is(#calculate-button, #converter-button, #dns-button):hover {
   background: #facc15;
+}
+
+:is(#converter-form, #dns-form) :is(input, select) {
+  min-width: 0;
+}
+
+/* ============================= */
+/* IPv4 SUBNET CALCULATOR        */
+/* ============================= */
+
+.subnet-calculator,
+.subnet-results,
+.subnet-binary {
+  margin-bottom: 20px;
 }
 
 #subnet-error {
@@ -176,45 +158,8 @@
   margin-bottom: 20px;
 }
 
-#converter-form {
-  display: grid;
-  gap: 12px;
-}
-
-#converter-form input,
-#converter-form select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #697489;
-  background: #ffffff;
-  color: #172033;
-  font-size: 16px;
-}
-
-.dark #converter-form input,
-.dark #converter-form select {
-  background: #283244;
-  color: #ffffff;
-}
-
-#converter-button {
-  margin-top: 15px;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #eab308;
-  color: #111111;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#converter-button:hover {
-  background: #facc15;
-}
-
-#converter-error {
+#converter-error,
+#dns-error {
   color: #d64545;
   font-weight: bold;
 }
@@ -271,54 +216,9 @@
   margin-bottom: 20px;
 }
 
-/* Formular */
-
-#dns-form {
-  display: grid;
-  gap: 12px;
-}
-
-#dns-form input,
-#dns-form select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #697489;
-  background: #ffffff;
-  color: #172033;
-  font-size: 16px;
-}
-
-.dark #dns-form input,
-.dark #dns-form select {
-  background: #283244;
-  color: #ffffff;
-}
-
-#dns-button {
-  margin-top: 15px;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #eab308;
-  color: #111111;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#dns-button:hover {
-  background: #facc15;
-}
-
 #dns-button:disabled {
   opacity: 0.6;
   cursor: wait;
-}
-
-#dns-error {
-  color: #d64545;
-  font-weight: bold;
 }
 
 /* Ergebnistabelle */

@@ -1,57 +1,20 @@
-// ==========================================
-// GEMEINSAMER DARK / LIGHT MODE
-// ==========================================
-
 const themeButton = document.getElementById("theme-toggle");
 
-// Gespeichertes Design laden
-function loadTheme() {
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
 
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme === "light") {
-    document.body.classList.remove("dark");
-  } else {
-    document.body.classList.add("dark");
+  if (themeButton) {
+    themeButton.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    themeButton.setAttribute("aria-pressed", String(isDark));
   }
-
-  updateThemeButton();
 }
 
-
-// Button-Beschriftung aktualisieren
-function updateThemeButton() {
-
-  if (!themeButton) return;
-
-  const isDark = document.body.classList.contains("dark");
-
-  themeButton.textContent = isDark
-    ? "☀️ Light Mode"
-    : "🌙 Dark Mode";
-
-  themeButton.setAttribute("aria-pressed", String(isDark));
-}
-
-
-// Design wechseln
-function toggleTheme() {
-
-  const isDark = document.body.classList.toggle("dark");
-
-  localStorage.setItem(
-    "theme",
-    isDark ? "dark" : "light"
-  );
-
-  updateThemeButton();
-}
-
-
-// Button verbinden
 if (themeButton) {
-  themeButton.addEventListener("click", toggleTheme);
+  themeButton.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark");
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
 }
 
-// Beim Laden ausführen
-loadTheme();
+applyTheme(localStorage.getItem("theme") !== "light");

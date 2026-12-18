@@ -9,10 +9,6 @@ const converterInput = document.getElementById("converter-input");
 const converterOutput = document.getElementById("converter-output");
 const converterError = document.getElementById("converter-error");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
 // ==========================================
 // EINGABEN VERARBEITEN
 // ==========================================
@@ -21,37 +17,12 @@ document.getElementById("year").textContent =
 
 function parseIPv4(value) {
 
-  const parts = value.trim().split(".");
-
-  if (parts.length !== 4) {
-    throw new Error("Bitte vier IPv4-Oktette eingeben.");
-  }
-
-  const numbers = parts.map(part => {
-
-    if (!/^\d{1,3}$/.test(part)) {
-      throw new Error("Ungültiges IPv4-Format.");
-    }
-
-    const number = Number(part);
-
-    if (number > 255) {
-      throw new Error("IPv4-Oktette dürfen maximal 255 sein.");
-    }
-
-    return number;
-
-  });
-
-  return (
-    ((numbers[0] << 24) >>> 0) +
-    (numbers[1] << 16) +
-    (numbers[2] << 8) +
-    numbers[3]
-  ) >>> 0;
-
+  return ipToNumber(parseOctets(value.trim(), {
+    count: "Bitte vier IPv4-Oktette eingeben.",
+    format: "Ungültiges IPv4-Format.",
+    range: "IPv4-Oktette dürfen maximal 255 sein."
+  }));
 }
-
 
 // Binärdarstellung in Zahl umwandeln
 
@@ -116,18 +87,6 @@ function parseDecimal(value) {
 // AUSGABEN ERZEUGEN
 // ==========================================
 
-function numberToIPv4(number) {
-
-  return [
-    (number >>> 24) & 255,
-    (number >>> 16) & 255,
-    (number >>> 8) & 255,
-    number & 255
-  ].join(".");
-
-}
-
-
 function numberToBinary(number) {
 
   const binary = number.toString(2).padStart(32, "0");
@@ -144,26 +103,6 @@ function numberToHex(number) {
     .padStart(8, "0");
 
   return hex.match(/.{2}/g).join(".");
-
-}
-
-
-// Ergebniszeile erstellen
-
-function addConverterResult(label, value) {
-
-  const row = document.createElement("div");
-  row.className = "converter-result-row";
-
-  const name = document.createElement("span");
-  name.textContent = label;
-
-  const result = document.createElement("strong");
-  result.className = "converter-result-value";
-  result.textContent = value;
-
-  row.append(name, result);
-  converterOutput.appendChild(row);
 
 }
 
@@ -203,12 +142,12 @@ function convertIP() {
 
     }
 
-    converterOutput.replaceChildren();
-
-    addConverterResult("IPv4", numberToIPv4(number));
-    addConverterResult("Binär", numberToBinary(number));
-    addConverterResult("Hexadezimal", numberToHex(number));
-    addConverterResult("Dezimal", String(number));
+    renderResults(converterOutput, "converter", [
+      ["IPv4", numberToIPv4(number)],
+      ["Binär", numberToBinary(number)],
+      ["Hexadezimal", numberToHex(number)],
+      ["Dezimal", String(number)]
+    ]);
 
   } catch (error) {
 

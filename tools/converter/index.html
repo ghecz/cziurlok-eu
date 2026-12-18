@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" href="../../favicon.png">
   <script src="../../theme.js" defer></script>
   <script src="../../navigation.js" defer></script>
+  <script src="../../footer.js" defer></script>
+  <script src="../results.js" defer></script>
+  <script src="../ipv4.js" defer></script>
   <script src="converter.js" defer></script>
 </head>
 
@@ -18,38 +21,24 @@
 
   <div class="container">
 
+    <!-- layout:header -->
     <header class="header">
-
       <a href="/" class="logo">◈ cziurlok.eu</a>
 
-      <nav class="navigation" id="main-navigation"
-           aria-label="Hauptnavigation">
-
+      <nav class="navigation" id="main-navigation" aria-label="Hauptnavigation">
         <a href="/" class="nav-link">🏠 Dashboard</a>
         <a href="/markets/" class="nav-link">📈 Finanzmärkte</a>
         <a href="/tools/" class="nav-link active">🌐 Netzwerktools</a>
-        <a href="/games/" class="nav-link">
-          🎮 Arcade
-        </a>
-
+        <a href="/games/" class="nav-link">🎮 Arcade</a>
       </nav>
 
       <div class="header-actions">
-
-        <button id="theme-toggle" type="button">
-          ☀️ Light Mode
-        </button>
-
-        <button id="menu-toggle" type="button"
-                aria-label="Menü öffnen"
-                aria-expanded="false"
-                aria-controls="main-navigation">
-          ☰
-        </button>
-
+        <button id="theme-toggle" type="button">☀️ Light Mode</button>
+        <button id="menu-toggle" type="button" aria-label="Menü öffnen"
+                aria-expanded="false" aria-controls="main-navigation">☰</button>
       </div>
-
     </header>
+    <!-- /layout:header -->
 
     <main>
 
@@ -110,10 +99,11 @@
 
     </main>
 
+    <!-- layout:footer -->
     <footer>
-      © <span id="year"></span> cziurlok.eu
-      · Network Engineer Toolkit
+      © <span id="year"></span> cziurlok.eu · Network Engineer Toolkit
     </footer>
+    <!-- /layout:footer -->
 
   </div>
 

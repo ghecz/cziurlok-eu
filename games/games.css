@@ -2,24 +2,12 @@
 /* CZIURLOK ARCADE               */
 /* ============================= */
 
-.game-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
 .game-icon {
   font-size: 45px;
-  margin-bottom: 15px;
-}
-
-.game-card h2 {
-  margin-bottom: 12px;
 }
 
 .game-card p {
   line-height: 1.7;
-  flex-grow: 1;
 }
 
 .game-features {
@@ -44,19 +32,8 @@
 }
 
 .coming-soon {
-  display: inline-block;
   margin-top: 15px;
   padding: 12px 18px;
-  background: #e8edf5;
-  color: #526075;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.dark .coming-soon {
-  background: #283244;
-  color: #9aa8bb;
 }
 
 /* Smartphone */
@@ -65,10 +42,6 @@
 
   .game-icon {
     font-size: 38px;
-  }
-
-  .game-card {
-    padding: 22px;
   }
 
 }

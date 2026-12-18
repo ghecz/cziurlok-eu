@@ -7,10 +7,6 @@ const portFilter = document.getElementById("port-filter");
 const portsOutput = document.getElementById("ports-output");
 const portCount = document.getElementById("port-count");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-
 // ==========================================
 // DATENBANK
 // ==========================================

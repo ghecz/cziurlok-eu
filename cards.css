@@ -1,0 +1,43 @@
+/* Karten der Netzwerktools und der Arcade */
+.tool-card,
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tool-icon,
+.game-icon {
+  margin-bottom: 15px;
+}
+
+.tool-card h2,
+.game-card h2 {
+  margin-bottom: 12px;
+}
+
+.tool-card p,
+.game-card p {
+  flex-grow: 1;
+}
+
+.coming-soon {
+  display: inline-block;
+  background: #e8edf5;
+  color: #526075;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dark .coming-soon {
+  background: #283244;
+  color: #9aa8bb;
+}
+
+@media (max-width: 650px) {
+  .tool-card,
+  .game-card {
+    padding: 22px;
+  }
+}
