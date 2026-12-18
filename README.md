@@ -1,20 +1,41 @@
 # cziurlok-eu
 
-Die Website besteht aus statischen HTML-, CSS- und JavaScript-Dateien. Die fertigen Seiten liegen im Repository und können direkt veröffentlicht werden.
+Die statische Website wird direkt aus dem Projektverzeichnis ausgeliefert. Für eine lokale Vorschau im Projektordner `python -m http.server 8000` starten und `http://localhost:8000/` öffnen. Das Menü lädt seine Links per HTTP.
 
-## Navigation und Fußzeile ändern
+## Einen Menüpunkt hinzufügen
 
-1. Bearbeite `templates/header.html` oder `templates/footer.html`. Die Texte der einzelnen Bereiche stehen in `scripts/sync-layout.mjs`.
-2. Führe im Projektordner `node scripts/sync-layout.mjs` aus. Das Skript benötigt keine npm-Pakete.
-3. Prüfe mit `node scripts/sync-layout.mjs --check`, ob alle Seiten aktuell sind. Speichere die geänderten HTML-Dateien zusammen mit der Vorlage im selben Commit.
+Lege die Seite an, etwa `blog/index.html`. Füge dann in `navigation.html` innerhalb von `<nav>` einen Link ein.
 
-Das Skript ersetzt ausschließlich die markierten Layoutblöcke. Bearbeite individuelle Seiteninhalte außerhalb dieser Blöcke. Die Navigation bleibt auch ohne JavaScript verfügbar.
+```html
+<a href="/blog/" class="nav-link" data-footer="Mein Blog">📝 Blog</a>
+```
 
-Neue Unterseiten unter `markets/`, `tools/` und `games/` übernehmen den aktiven Menüpunkt ihres Bereichs. Kopiere dafür beide markierten Blöcke aus einer bestehenden Seite in die neue `index.html`. Ergänze neue Hauptbereiche auch in der Bereichsliste des Skripts.
+Der Eintrag erscheint beim nächsten Seitenaufruf auf allen Seiten. Es gibt keinen Synchronisierungs- oder Build-Schritt. Verwende für Verzeichnisse Pfade mit abschließendem Schrägstrich. Der längste passende Pfad bestimmt die Hervorhebung. So bleibt auf `/tools/dns/` der Bereich `/tools/` aktiv, solange der DNS-Seite kein eigener Eintrag zugeordnet ist.
 
-## Gemeinsame Dateien
+Das optionale Attribut `data-footer` legt den Fußzeilentext für diesen Bereich fest. Ohne Angabe gilt der Standardtext aus `layout.js`.
 
-- `navigation.js`, `theme.js` und `footer.js` steuern das mobile Menü, den Farbmodus und die Jahreszahl.
+## Neue Seite einbinden
+
+Übernimm den Grundaufbau einer vorhandenen Seite. Diese Elemente verbinden die Seite mit dem gemeinsamen Layout.
+
+```html
+<!-- im head -->
+<link rel="stylesheet" href="/style.css">
+<script src="/layout.js" defer></script>
+
+<!-- innerhalb von .container -->
+<header class="header">
+  <a class="nav-link" href="/navigation.html">Menü</a>
+</header>
+<main>…</main>
+<footer>© cziurlok.eu</footer>
+```
+
+`layout.js` setzt Logo, Menü, Farbmodus und Fußzeile. Ohne JavaScript oder bei einem Ladefehler führt der Menülink zur eigenständigen Navigationsseite.
+
+## Weitere Dateien
+
+- `dashboard/` enthält die Skripte für Uhr, Wetter, Währungsrechner und Marktvorschau.
 - `cards.css` enthält die gemeinsamen Kartenstile der Übersichtsseiten für Arcade und Netzwerktools.
-- `markets/watchlist.js` verwaltet die gemeinsame Watchlist und erzeugt die TradingView-Widgets.
+- `markets/watchlist.js` liest die gemeinsame Watchlist und erzeugt die TradingView-Widgets.
 - `tools/ipv4.js` prüft und konvertiert IPv4-Adressen. `tools/results.js` stellt die Ergebniszeilen der beiden Rechner dar.
