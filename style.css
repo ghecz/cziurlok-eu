@@ -154,13 +154,18 @@ body.dark {
   color: #9aa8bb;
 }
 
-/* Seitenaufrufe auf dem Dashboard */
+/* Neben den Finanzmärkten stehen Rechner und Seitenaufrufe übereinander. */
+@media (min-width: 651px) {
+  .dashboard > .finance-card {
+    grid-row: span 2;
+  }
+}
+
 .views-card {
-  grid-column: 1 / -1;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   gap: 16px;
 }
 
@@ -200,13 +205,6 @@ body.dark {
 
 .dark .views-stats dd {
   color: #24dc98;
-}
-
-@media (max-width: 650px) {
-  .views-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 /* Uhr */
