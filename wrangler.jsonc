@@ -1,0 +1,18 @@
+{
+  "name": "cziurlok-eu",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/views"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "VIEWS", "class_name": "ViewCounter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ViewCounter"] }
+  ]
+}

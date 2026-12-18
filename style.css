@@ -154,6 +154,61 @@ body.dark {
   color: #9aa8bb;
 }
 
+/* Seitenaufrufe auf dem Dashboard */
+.views-card {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.views-card h2 {
+  margin-bottom: 6px;
+}
+
+.views-card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.views-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(24px, 6vw, 72px);
+  margin: 0;
+  max-width: 100%;
+}
+
+.views-stats div {
+  min-width: 0;
+}
+
+.views-stats dt {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.views-stats dd {
+  margin: 4px 0 0;
+  font-size: clamp(32px, 5vw, 48px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: #167451;
+}
+
+.dark .views-stats dd {
+  color: #24dc98;
+}
+
+@media (max-width: 650px) {
+  .views-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Uhr */
 
 #clock {
