@@ -21,37 +21,12 @@ document.getElementById("year").textContent =
 
 function parseIPv4(value) {
 
-  const parts = value.trim().split(".");
-
-  if (parts.length !== 4) {
-    throw new Error("Bitte vier IPv4-Oktette eingeben.");
-  }
-
-  const numbers = parts.map(part => {
-
-    if (!/^\d{1,3}$/.test(part)) {
-      throw new Error("Ungültiges IPv4-Format.");
-    }
-
-    const number = Number(part);
-
-    if (number > 255) {
-      throw new Error("IPv4-Oktette dürfen maximal 255 sein.");
-    }
-
-    return number;
-
-  });
-
-  return (
-    ((numbers[0] << 24) >>> 0) +
-    (numbers[1] << 16) +
-    (numbers[2] << 8) +
-    numbers[3]
-  ) >>> 0;
-
+  return ipToNumber(parseOctets(value.trim(), {
+    count: "Bitte vier IPv4-Oktette eingeben.",
+    format: "Ungültiges IPv4-Format.",
+    range: "IPv4-Oktette dürfen maximal 255 sein."
+  }));
 }
-
 
 // Binärdarstellung in Zahl umwandeln
 
@@ -115,18 +90,6 @@ function parseDecimal(value) {
 // ==========================================
 // AUSGABEN ERZEUGEN
 // ==========================================
-
-function numberToIPv4(number) {
-
-  return [
-    (number >>> 24) & 255,
-    (number >>> 16) & 255,
-    (number >>> 8) & 255,
-    number & 255
-  ].join(".");
-
-}
-
 
 function numberToBinary(number) {
 

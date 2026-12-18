@@ -277,48 +277,6 @@ const financePreview =
 const financeStatus =
   document.getElementById("market-preview-status");
 
-const financeStorageKey = "tradingViewWatchlist";
-
-// Watchlist laden
-
-function getFinanceWatchlist() {
-
-  const defaults = [
-    "BITSTAMP:BTCUSD",
-    "NASDAQ:MSFT",
-    "AMEX:SPY"
-  ];
-
-  try {
-
-    const saved =
-      localStorage.getItem(financeStorageKey);
-
-    if (saved === null) {
-      return defaults;
-    }
-
-    const parsed = JSON.parse(saved);
-
-    if (!Array.isArray(parsed)) {
-      return defaults;
-    }
-
-    return [...new Set(
-      parsed.filter(symbol =>
-        typeof symbol === "string" &&
-        /^[A-Z0-9_.-]+:[A-Z0-9_.-]+$/.test(symbol)
-      )
-    )].slice(0, 3);
-
-  } catch {
-
-    return defaults;
-
-  }
-
-}
-
 // Kompakten TradingView-Chart erstellen
 
 function createFinancePreview(symbol) {
@@ -330,35 +288,8 @@ function createFinancePreview(symbol) {
   title.className = "finance-preview-title";
   title.textContent = symbol;
 
-  const container = document.createElement("div");
-  container.className = "tradingview-widget-container finance-preview-widget";
-
-  const widget = document.createElement("div");
-  widget.className =
-    "tradingview-widget-container__widget";
-
-  const script = document.createElement("script");
-
-  script.type = "text/javascript";
-  script.async = true;
-
-  script.src =
-    "https://s3.tradingview.com/external-embedding/" +
-    "embed-widget-mini-symbol-overview.js";
-
-  script.textContent = JSON.stringify({
-
-    symbol: symbol,
-    width: "100%",
-    height: 220,
-    locale: "de",
-    colorTheme: "dark",
-    isTransparent: true,
-    autosize: false
-
-  });
-
-  container.append(widget, script);
+  const container = createTradingViewWidget(symbol, 220);
+  container.classList.add("finance-preview-widget");
   item.append(title, container);
 
   return item;
@@ -368,7 +299,7 @@ function createFinancePreview(symbol) {
 
 function loadFinancePreview() {
 
-  const symbols = getFinanceWatchlist();
+  const symbols = loadWatchlist().slice(0, 3);
 
   financePreview.replaceChildren();
 

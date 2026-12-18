@@ -2,47 +2,11 @@
 // DYNAMISCHE TRADINGVIEW-WATCHLIST
 // ==========================================
 
-const STORAGE_KEY = "tradingViewWatchlist";
-
-const defaultSymbols = [
-  "BITSTAMP:BTCUSD",
-  "NASDAQ:MSFT",
-  "AMEX:SPY"
-];
-
 const chartGrid = document.getElementById("chart-grid");
 const addForm = document.getElementById("add-symbol-form");
 const symbolInput = document.getElementById("symbol-input");
 const message = document.getElementById("watchlist-message");
 
-
-// Gespeicherte Watchlist laden
-
-function loadWatchlist() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved === null) {
-      return [...defaultSymbols];
-    }
-
-    const parsed = JSON.parse(saved);
-
-    if (!Array.isArray(parsed)) {
-      return [...defaultSymbols];
-    }
-
-    return [...new Set(
-      parsed.filter(symbol =>
-        typeof symbol === "string" &&
-        /^[A-Z0-9_.-]+:[A-Z0-9_.-]+$/.test(symbol)
-      )
-    )].slice(0, 20);
-
-  } catch {
-    return [...defaultSymbols];
-  }
-}
 
 // ==========================================
 // SUCHKATALOG
@@ -160,7 +124,7 @@ const symbolCatalog = [
 let symbols = loadWatchlist();
 
 function saveWatchlist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(symbols));
+  localStorage.setItem(WATCHLIST_KEY, JSON.stringify(symbols));
 }
 
 // ==========================================
@@ -192,6 +156,19 @@ function moveSymbol(symbol, direction) {
   renderCharts();
 }
 
+function createMoveButton(symbol, direction, disabled) {
+  const button = document.createElement("button");
+  const title = direction < 0 ? "Nach oben verschieben" : "Nach unten verschieben";
+  button.type = "button";
+  button.className = "move-chart";
+  button.textContent = direction < 0 ? "⬆️" : "⬇️";
+  button.title = title;
+  button.setAttribute("aria-label", symbol + " " + title.toLowerCase());
+  button.disabled = disabled;
+  button.addEventListener("click", () => moveSymbol(symbol, direction));
+  return button;
+}
+
 // TradingView-Widget erstellen
 
 function createChart(symbol) {
@@ -205,47 +182,13 @@ function createChart(symbol) {
   const title = document.createElement("h2");
   title.textContent = symbol;
 
-  // Container für die Aktionsbuttons
+  const actions = document.createElement("div");
+  actions.className = "chart-actions";
 
-const actions = document.createElement("div");
-actions.className = "chart-actions";
+  const index = symbols.indexOf(symbol);
+  const upButton = createMoveButton(symbol, -1, index === 0);
+  const downButton = createMoveButton(symbol, 1, index === symbols.length - 1);
 
-// Nach oben verschieben
-
-const upButton = document.createElement("button");
-upButton.type = "button";
-upButton.className = "move-chart";
-upButton.textContent = "⬆️";
-upButton.title = "Nach oben verschieben";
-upButton.setAttribute(
-  "aria-label",
-  symbol + " nach oben verschieben"
-);
-
-upButton.disabled = symbols.indexOf(symbol) === 0;
-
-upButton.addEventListener("click", () => {
-  moveSymbol(symbol, -1);
-});
-
-// Nach unten verschieben
-
-const downButton = document.createElement("button");
-downButton.type = "button";
-downButton.className = "move-chart";
-downButton.textContent = "⬇️";
-downButton.title = "Nach unten verschieben";
-downButton.setAttribute(
-  "aria-label",
-  symbol + " nach unten verschieben"
-);
-
-downButton.disabled =
-  symbols.indexOf(symbol) === symbols.length - 1;
-
-downButton.addEventListener("click", () => {
-  moveSymbol(symbol, 1);
-});
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.className = "remove-chart";
@@ -259,33 +202,9 @@ downButton.addEventListener("click", () => {
 
   actions.append(upButton, downButton, removeButton);
 
-header.append(title, actions);
+  header.append(title, actions);
 
-  const container = document.createElement("div");
-  container.className = "tradingview-widget-container";
-
-  const widget = document.createElement("div");
-  widget.className = "tradingview-widget-container__widget";
-
-  const script = document.createElement("script");
-  script.type = "text/javascript";
-  script.async = true;
-
-  script.src =
-    "https://s3.tradingview.com/external-embedding/" +
-    "embed-widget-mini-symbol-overview.js";
-
-  script.textContent = JSON.stringify({
-    symbol: symbol,
-    width: "100%",
-    height: 260,
-    locale: "de",
-    colorTheme: "dark",
-    isTransparent: true,
-    autosize: false
-  });
-
-  container.append(widget, script);
+  const container = createTradingViewWidget(symbol, 260);
   card.append(header, container);
 
   return card;
@@ -423,17 +342,17 @@ addForm.addEventListener("submit", event => {
 
   const query = symbolInput.value.trim();
 
-const catalogMatch = symbolCatalog.find(item =>
-  item.name.toLowerCase() === query.toLowerCase() ||
-  item.symbol.toLowerCase() === query.toLowerCase()
-);
+  const catalogMatch = symbolCatalog.find(item =>
+    item.name.toLowerCase() === query.toLowerCase() ||
+    item.symbol.toLowerCase() === query.toLowerCase()
+  );
 
-const symbol =
-  selectedSymbol ||
-  catalogMatch?.symbol ||
-  query.toUpperCase();
+  const symbol =
+    selectedSymbol ||
+    catalogMatch?.symbol ||
+    query.toUpperCase();
 
-  if (!/^[A-Z0-9_.-]+:[A-Z0-9_.-]+$/.test(symbol)) {
+  if (!isValidSymbol(symbol)) {
     message.textContent =
       "Bitte ein Symbol wie NASDAQ:AAPL eingeben.";
     return;
@@ -445,9 +364,9 @@ const symbol =
     return;
   }
 
-  if (symbols.length >= 20) {
+  if (symbols.length >= WATCHLIST_LIMIT) {
     message.textContent =
-      "Maximal 20 Werte möglich.";
+      "Maximal " + WATCHLIST_LIMIT + " Werte möglich.";
     return;
   }
 
@@ -455,12 +374,10 @@ const symbol =
   saveWatchlist();
 
   symbolInput.value = "";
-    selectedSymbol = null;
-    searchResults.replaceChildren();
-
-renderCharts();
+  selectedSymbol = null;
+  searchResults.replaceChildren();
+  renderCharts();
 });
-
 
 // Watchlist starten
 

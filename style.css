@@ -48,6 +48,8 @@ body.dark {
 }
 
 .logo {
+  text-decoration: none;
+  white-space: nowrap;
   font-size: 22px;
   font-weight: bold;
   color: #eab308;
@@ -512,11 +514,6 @@ footer {
 /* ============================= */
 /* NAVIGATION                    */
 /* ============================= */
-
-.logo {
-  text-decoration: none;
-  white-space: nowrap;
-}
 
 .navigation {
   display: flex;

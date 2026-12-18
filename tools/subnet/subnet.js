@@ -31,64 +31,6 @@ for (let prefix = 0; prefix <= 32; prefix++) {
 }
 
 
-// IPv4 validieren
-
-function parseIPv4(ip) {
-
-  const parts = ip.trim().split(".");
-
-  if (parts.length !== 4) {
-    throw new Error("Ungültige IPv4-Adresse.");
-  }
-
-  const numbers = parts.map(part => {
-
-    if (!/^\d{1,3}$/.test(part)) {
-      throw new Error("Ungültige IPv4-Adresse.");
-    }
-
-    const number = Number(part);
-
-    if (number < 0 || number > 255) {
-      throw new Error("IPv4-Oktette müssen zwischen 0 und 255 liegen.");
-    }
-
-    return number;
-
-  });
-
-  return numbers;
-}
-
-
-// IPv4 in 32-Bit-Zahl umwandeln
-
-function ipToNumber(parts) {
-
-  return (
-    ((parts[0] << 24) >>> 0) +
-    (parts[1] << 16) +
-    (parts[2] << 8) +
-    parts[3]
-  ) >>> 0;
-
-}
-
-
-// 32-Bit-Zahl in IPv4 umwandeln
-
-function numberToIP(number) {
-
-  return [
-    (number >>> 24) & 255,
-    (number >>> 16) & 255,
-    (number >>> 8) & 255,
-    number & 255
-  ].join(".");
-
-}
-
-
 // Ergebniszeile erzeugen
 
 function addResult(label, value) {
@@ -138,7 +80,9 @@ function calculateSubnet() {
 
   try {
 
-    const parts = parseIPv4(ipInput.value);
+    const parts = parseOctets(ipInput.value.trim(), {
+      range: "IPv4-Oktette müssen zwischen 0 und 255 liegen."
+    });
     const prefix = Number(prefixSelect.value);
 
     const ip = ipToNumber(parts);
@@ -180,14 +124,14 @@ function calculateSubnet() {
 
     subnetOutput.replaceChildren();
 
-    addResult("IP-Adresse", numberToIP(ip));
+    addResult("IP-Adresse", numberToIPv4(ip));
     addResult("CIDR-Präfix", "/" + prefix);
-    addResult("Netzadresse", numberToIP(network));
-    addResult("Subnetzmaske", numberToIP(mask));
-    addResult("Wildcard-Maske", numberToIP(wildcard));
-    addResult("Broadcast", numberToIP(broadcast));
-    addResult("Erster Host", numberToIP(firstHost));
-    addResult("Letzter Host", numberToIP(lastHost));
+    addResult("Netzadresse", numberToIPv4(network));
+    addResult("Subnetzmaske", numberToIPv4(mask));
+    addResult("Wildcard-Maske", numberToIPv4(wildcard));
+    addResult("Broadcast", numberToIPv4(broadcast));
+    addResult("Erster Host", numberToIPv4(firstHost));
+    addResult("Letzter Host", numberToIPv4(lastHost));
     addResult("Nutzbare Hosts", usableHosts.toLocaleString("de-DE"));
 
     showBinary(ip, prefix);

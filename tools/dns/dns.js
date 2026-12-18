@@ -70,28 +70,7 @@ function validateDomain(domain) {
 
 function reverseIPv4(ip) {
 
-  const parts = ip.split(".");
-
-  if (parts.length !== 4) {
-    throw new Error("Ungültige IPv4-Adresse.");
-  }
-
-  const numbers = parts.map(part => {
-
-    if (!/^\d{1,3}$/.test(part)) {
-      throw new Error("Ungültige IPv4-Adresse.");
-    }
-
-    const number = Number(part);
-
-    if (number > 255) {
-      throw new Error("Ungültige IPv4-Adresse.");
-    }
-
-    return number;
-
-  });
-
+  const numbers = parseOctets(ip);
   return numbers.reverse().join(".") + ".in-addr.arpa";
 }
 
