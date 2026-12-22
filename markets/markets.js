@@ -92,6 +92,45 @@ const symbolCatalog = [
     keywords: "deutschland industrie"
   },
 
+  ...[
+    ["XETR:VOW3", "Volkswagen Vorzugsaktie", "vw vz volkswagen ag"],
+    ["XETR:VOW", "Volkswagen Stammaktie", "vw st volkswagen ag"],
+    ["XETR:BVB", "Borussia Dortmund", "bvb 09 fussball fußball"],
+    ["EURONEXT:ASML", "ASML Holding · Amsterdam (EUR)", "asml holding"],
+    ["NASDAQ:ASML", "ASML Holding · Nasdaq (USD)", "asml holding"],
+    ["XETR:ADS", "Adidas"],
+    ["XETR:ALV", "Allianz"],
+    ["XETR:BAS", "BASF"],
+    ["XETR:BAYN", "Bayer"],
+    ["XETR:BMW", "BMW", "bayerische motoren werke"],
+    ["XETR:CBK", "Commerzbank"],
+    ["XETR:CON", "Continental"],
+    ["XETR:DBK", "Deutsche Bank"],
+    ["XETR:DB1", "Deutsche Börse", "deutsche boerse"],
+    ["XETR:DHL", "DHL Group", "deutsche post"],
+    ["XETR:DTE", "Deutsche Telekom"],
+    ["XETR:DTG", "Daimler Truck"],
+    ["XETR:ENR", "Siemens Energy"],
+    ["XETR:EOAN", "E.ON", "eon"],
+    ["XETR:FRE", "Fresenius"],
+    ["XETR:IFX", "Infineon Technologies"],
+    ["XETR:LHA", "Lufthansa"],
+    ["XETR:MBG", "Mercedes-Benz Group", "daimler"],
+    ["XETR:MUV2", "Münchener Rück", "munich re muenchener rueck"],
+    ["XETR:P911", "Porsche AG Vorzugsaktie"],
+    ["XETR:PAH3", "Porsche Automobil Holding Vorzugsaktie"],
+    ["XETR:RHM", "Rheinmetall"],
+    ["XETR:RWE", "RWE"],
+    ["XETR:VNA", "Vonovia"],
+    ["XETR:ZAL", "Zalando"],
+    ["NASDAQ:AMD", "Advanced Micro Devices"],
+    ["NASDAQ:META", "Meta Platforms", "facebook instagram"],
+    ["NASDAQ:NFLX", "Netflix"],
+    ["NASDAQ:INTC", "Intel"],
+    ["NYSE:KO", "Coca-Cola"],
+    ["NYSE:BRK.B", "Berkshire Hathaway B"]
+  ].map(([symbol, name, keywords = ""]) => ({ symbol, name, keywords, category: "Aktie" })),
+
   // ETFs
 
   {
@@ -241,22 +280,25 @@ const searchResults =
 let selectedSymbol = null;
 
 function searchSymbols(query) {
-
   const term = query.trim().toLowerCase();
+  if (term.length < 2) return [];
 
-  if (term.length < 2) {
-    return [];
+  const words = term.split(/\s+/);
+  const matches = [];
+  for (const item of symbolCatalog) {
+    const symbol = item.symbol.toLowerCase();
+    const ticker = symbol.split(":")[1];
+    const name = item.name.toLowerCase();
+    const fields = [name, symbol, item.category.toLowerCase(), item.keywords.toLowerCase()];
+    if (!words.every(word => fields.some(field => field.includes(word)))) continue;
+
+    let rank = 3;
+    if (symbol === term || ticker === term || name === term) rank = 0;
+    else if (item.keywords.toLowerCase().split(" ").includes(term)) rank = 1;
+    else if (ticker.startsWith(term) || name.startsWith(term)) rank = 2;
+    matches.push({ item, rank });
   }
-
-  return symbolCatalog.filter(item => {
-
-    const searchable =
-      `${item.name} ${item.symbol} ` +
-      `${item.category} ${item.keywords}`;
-
-    return searchable.toLowerCase().includes(term);
-
-  }).slice(0, 8);
+  return matches.sort((a, b) => a.rank - b.rank);
 }
 
 
@@ -267,6 +309,7 @@ function showSearchResults() {
   const query = symbolInput.value.trim();
 
   selectedSymbol = null;
+  message.textContent = "";
   searchResults.replaceChildren();
 
   if (query.length < 2) {
@@ -288,7 +331,7 @@ function showSearchResults() {
     return;
   }
 
-  for (const item of matches) {
+  for (const { item } of matches.slice(0, 8)) {
 
     const result = document.createElement("button");
 
@@ -342,20 +385,18 @@ addForm.addEventListener("submit", event => {
 
   const query = symbolInput.value.trim();
 
-  const catalogMatch = symbolCatalog.find(item =>
-    item.name.toLowerCase() === query.toLowerCase() ||
-    item.symbol.toLowerCase() === query.toLowerCase()
-  );
-
-  const symbol =
-    selectedSymbol ||
-    catalogMatch?.symbol ||
-    query.toUpperCase();
-
+  let symbol = selectedSymbol || query.toUpperCase();
   if (!isValidSymbol(symbol)) {
-    message.textContent =
-      "Bitte ein Symbol wie NASDAQ:AAPL eingeben.";
-    return;
+    const matches = searchSymbols(query);
+    const exact = matches.filter(match => match.rank === 0);
+    if (exact.length !== 1) {
+      message.textContent = matches.length
+        ? "Bitte wähle den gewünschten Eintrag aus den Vorschlägen."
+        : "Bitte ein Symbol wie NASDAQ:AAPL eingeben.";
+      searchResults.querySelector("button")?.focus();
+      return;
+    }
+    symbol = exact[0].item.symbol;
   }
 
   if (symbols.includes(symbol)) {
