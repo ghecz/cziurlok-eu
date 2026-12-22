@@ -302,75 +302,117 @@ function searchSymbols(query) {
 }
 
 
-// Suchvorschläge anzeigen
+// Lokale Treffer sofort anzeigen. Das internationale Verzeichnis wird
+// erst bei der ersten Suche im Hintergrund geladen.
+let tickerWorker;
+let searchTimer;
+let searchId = 0;
+let additional = [];
+let loading = false;
+
+function cancelSearch() {
+  clearTimeout(searchTimer);
+  searchId++;
+  additional = [];
+  loading = false;
+}
 
 function showSearchResults() {
-
-  const query = symbolInput.value.trim();
-
+  cancelSearch();
   selectedSymbol = null;
   message.textContent = "";
   searchResults.replaceChildren();
+  const query = symbolInput.value.trim();
+  if (!query) return;
 
-  if (query.length < 2) {
-    return;
+  const local = searchSymbols(query);
+  for (const { item } of local.slice(0, 8)) addSuggestion(item);
+  if (isValidSymbol(query.toUpperCase())) return;
+
+  const status = document.createElement("div");
+  status.className = "search-empty";
+  status.textContent = "Internationale Börsen werden durchsucht …";
+  searchResults.append(status);
+  loading = true;
+  const id = searchId;
+
+  function finish({ items = [], error = false }) {
+    if (id !== searchId) return;
+    loading = false;
+    message.textContent = "";
+    const seen = new Set(local.map(({ item }) => item.symbol));
+    for (const item of items) {
+      if (!isValidSymbol(item.symbol) || seen.has(item.symbol)) continue;
+      seen.add(item.symbol);
+      additional.push(item);
+    }
+    status.remove();
+    for (const item of additional.slice(0, 10)) addSuggestion(item);
+    if (error || !seen.size) {
+      status.textContent = error
+        ? "Internationale Suche gerade nicht verfügbar. Lokale Suche und BÖRSE:KÜRZEL funktionieren weiterhin."
+        : "Keine Treffer. Du kannst auch BÖRSE:KÜRZEL eingeben.";
+      searchResults.append(status);
+    }
   }
 
-  const matches = searchSymbols(query);
-
-  if (matches.length === 0) {
-
-    const empty = document.createElement("div");
-    empty.className = "search-empty";
-
-    empty.textContent =
-      "Kein Treffer im Katalog. " +
-      "Du kannst weiterhin EXCHANGE:SYMBOL eingeben.";
-
-    searchResults.appendChild(empty);
-    return;
-  }
-
-  for (const { item } of matches.slice(0, 8)) {
-
-    const result = document.createElement("button");
-
-    result.type = "button";
-    result.className = "search-result";
-
-    const info = document.createElement("span");
-
-    const name = document.createElement("strong");
-    name.textContent = item.name;
-
-    const symbol = document.createElement("small");
-    symbol.textContent = item.symbol;
-
-    info.append(name, symbol);
-
-    const category = document.createElement("span");
-    category.className = "search-category";
-    category.textContent = item.category;
-
-    result.append(info, category);
-
-    result.addEventListener("click", () => {
-
-      selectedSymbol = item.symbol;
-      symbolInput.value = item.name;
-
-      searchResults.replaceChildren();
-
-      message.textContent =
-        item.name + " ausgewählt. " +
-        "Klicke auf Hinzufügen.";
-
-    });
-
-    searchResults.appendChild(result);
-  }
+  searchTimer = setTimeout(() => {
+    try {
+      tickerWorker ??= new Worker("/markets/ticker-worker.js");
+      tickerWorker.onmessage = ({ data }) => {
+        if (data.id === id) finish(data);
+      };
+      tickerWorker.onerror = () => {
+        tickerWorker.terminate();
+        tickerWorker = null;
+        finish({ error: true });
+      };
+      tickerWorker.postMessage({ id, query });
+    } catch {
+      finish({ error: true });
+    }
+  }, 250);
 }
 
+function addSuggestion(item) {
+  const result = document.createElement("button");
+
+  result.type = "button";
+  result.className = "search-result";
+
+  const info = document.createElement("span");
+
+  const name = document.createElement("strong");
+  name.textContent = item.name;
+
+  const symbol = document.createElement("small");
+  symbol.textContent = item.symbol;
+
+  info.append(name, symbol);
+
+  const category = document.createElement("span");
+  category.className = "search-category";
+  category.textContent = item.category;
+
+  result.append(info, category);
+
+  result.addEventListener("click", () => {
+
+    cancelSearch();
+    selectedSymbol = item.symbol;
+    symbolInput.value = item.name;
+    addForm.querySelector("button[type=submit]").focus();
+
+    searchResults.replaceChildren();
+
+    message.textContent =
+      item.symbol + " ausgewählt. " +
+      "Klicke auf Hinzufügen.";
+
+  });
+
+  searchResults.appendChild(result);
+}
 
 // Während der Eingabe suchen
 
@@ -389,8 +431,17 @@ addForm.addEventListener("submit", event => {
   if (!isValidSymbol(symbol)) {
     const matches = searchSymbols(query);
     const exact = matches.filter(match => match.rank === 0);
+    if (!exact.length && !matches.some(match => match.rank === 1)) {
+      if (loading) {
+        message.textContent = "Suche läuft. Bitte wähle anschließend einen Treffer aus.";
+        return;
+      }
+      for (const item of additional) {
+        if (item.rank === 0) exact.push({ item });
+      }
+    }
     if (exact.length !== 1) {
-      message.textContent = matches.length
+      message.textContent = matches.length || additional.length
         ? "Bitte wähle den gewünschten Eintrag aus den Vorschlägen."
         : "Bitte ein Symbol wie NASDAQ:AAPL eingeben.";
       searchResults.querySelector("button")?.focus();
@@ -411,6 +462,7 @@ addForm.addEventListener("submit", event => {
     return;
   }
 
+  cancelSearch();
   symbols.push(symbol);
   saveWatchlist();
 

@@ -31,6 +31,22 @@ export class ViewCounter extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/listings") {
+      if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
+      try {
+        const source = await fetch("https://raw.githubusercontent.com/adanos-software/free-ticker-database/main/data/listings.csv", {
+          cf: { cacheEverything: true, cacheTtlByStatus: { "200": 86400, "400-599": 0 } }
+        });
+        if (source.ok) return new Response(source.body, { headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Content-Type-Options": "nosniff",
+          "Cache-Control": "public, max-age=86400, stale-if-error=604800"
+        } });
+      } catch {
+        // The local catalog remains usable when the upstream is unavailable.
+      }
+      return new Response(null, { status: 503 });
+    }
     if (url.pathname !== "/api/views") return env.ASSETS.fetch(request);
 
     const increment = request.method === "POST";
