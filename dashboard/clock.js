@@ -18,7 +18,9 @@ function updateClock() {
     year: "numeric"
   });
 
-  document.getElementById("clock").textContent = time;
+  document.getElementById("clock").textContent = time.slice(0,5);
+  document.getElementById("seconds").textContent = time.slice(-2);
+  document.querySelector(".sky").classList.toggle("night", now.getHours() < 7 || now.getHours() >= 18);
   document.getElementById("date").textContent = date;
 }
 

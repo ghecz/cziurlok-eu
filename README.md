@@ -47,3 +47,9 @@ Jede Inhaltsseite bindet einmal `<script src="/dashboard/views.js" defer></scrip
 `GET /api/views` liefert den Stand ohne Erhöhung. Der Cloudflare Worker speichert in einem SQLite-basierten Durable Object ausschließlich Gesamtzahl, Tageszahl, Kalendertag und Startdatum. Der Tag wechselt um Mitternacht in Europe/Berlin. Geblockte Skripte und fehlgeschlagene Anfragen können die Zahl senken, Bots und wiederholte Aufrufe können sie erhöhen.
 
 Die statische Vorschau mit Python unterstützt den Zähler nicht. Für die komplette lokale Vorschau `npx wrangler dev` verwenden. Der lokale Zähler ist vom produktiven Zähler getrennt. Bei Änderungen am Deployment die Bindung `VIEWS`, den Klassennamen `ViewCounter` und die Migration in `wrangler.jsonc` beibehalten.
+
+## Digitales Dashboard
+
+Die Startseite verwendet `dashboard/grid.css`. Die Punktlandschaft in `dashboard/network.js` zeichnet das Netz und bewegte Impulse auf getrennten Canvas-Ebenen. Die Animation pausiert außerhalb des Sichtfelds und startet bei reduzierter Bewegung ausgeschaltet. Sonne und Mond folgen der lokalen Gerätezeit (7 bis 18 Uhr). Über die Wetterzeile lässt sich der Ort ändern.
+
+Die Navigation wechselt bis 850 Pixel Breite an den unteren Rand. In `navigation.html` sind `data-short` für die Kurzform und `data-icon` für das Symbol optional. Die Suche (Strg oder Cmd + K) übernimmt die Navigation und zusätzliche Direktziele aus `layout.js`. Die Watchlist-Vorschau lädt jeweils einen der ersten drei Einträge.

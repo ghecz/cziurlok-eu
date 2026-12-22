@@ -382,3 +382,4 @@ addForm.addEventListener("submit", event => {
 // Watchlist starten
 
 renderCharts();
+document.querySelector("#theme-toggle").addEventListener("click", renderCharts);

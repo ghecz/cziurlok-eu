@@ -1,63 +1,24 @@
-// ==========================================
-// TRADINGVIEW FINANZMARKT-VORSCHAU
-// ==========================================
-
-const financePreview =
-  document.getElementById("market-preview");
-
-const financeStatus =
-  document.getElementById("market-preview-status");
-
-// Kompakten TradingView-Chart erstellen
-
-function createFinancePreview(symbol) {
-
-  const item = document.createElement("div");
-  item.className = "finance-preview-item";
-
-  const title = document.createElement("div");
-  title.className = "finance-preview-title";
-  title.textContent = symbol;
-
-  const container = createTradingViewWidget(symbol, 220);
-  container.classList.add("finance-preview-widget");
-  item.append(title, container);
-
-  return item;
-}
-
-// Vorschau anzeigen
-
-function loadFinancePreview() {
-
+(() => {
+  const preview = document.querySelector("#market-preview");
+  const group = document.querySelector("#symbols");
   const symbols = loadWatchlist().slice(0, 3);
-
-  financePreview.replaceChildren();
-
-  if (symbols.length === 0) {
-
-    financePreview.textContent =
-      "Deine Watchlist ist noch leer.";
-
-    financeStatus.textContent = "";
-
-    return;
-  }
-
+  if (!symbols.length) preview.textContent = "Deine Watchlist ist noch leer.";
   for (const symbol of symbols) {
-
-    financePreview.appendChild(
-      createFinancePreview(symbol)
-    );
-
+    const button = document.createElement("button");
+    button.textContent = symbol.split(":")[1];
+    button.title = symbol;
+    button.setAttribute("aria-label", symbol);
+    button.onclick = () => {
+      for (const item of group.children) item.setAttribute("aria-pressed", String(item === button));
+      const widget = createTradingViewWidget(symbol, 220);
+      const fallback = document.createElement("a");
+      fallback.href = "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(symbol);
+      fallback.textContent = symbol + " auf TradingView öffnen ↗︎";
+      widget.querySelector("script").onerror = () => widget.replaceChildren(fallback);
+      preview.replaceChildren(widget);
+    };
+    group.append(button);
   }
-
-  financeStatus.textContent =
-    "Deine ersten " +
-    symbols.length +
-    " Watchlist-Werte";
-}
-
-// Vorschau beim Laden erstellen
-
-loadFinancePreview();
+  group.firstChild?.click();
+  document.querySelector("#theme-toggle").addEventListener("click", () => group.querySelector("[aria-pressed=true]")?.click());
+})();

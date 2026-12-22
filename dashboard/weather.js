@@ -123,7 +123,11 @@ async function loadWeather(city) {
 
     // Standort speichern
 
-    localStorage.setItem("weatherCity", city);
+    document.querySelector("#place").lastChild.textContent = location.name;
+    document.querySelector("#summary").textContent =
+      current.temperature_2m + " °C · " + description + " · " + current.wind_speed_10m + " km/h";
+    document.querySelector(".sky").dataset.weather = description;
+    try { localStorage.setItem("weatherCity", city); } catch { /* Nur für diese Sitzung */ }
 
   } catch (error) {
 
@@ -160,7 +164,10 @@ weatherForm.addEventListener("submit", function(event) {
 
 // Gespeicherten Standort laden
 
-const savedCity = localStorage.getItem("weatherCity");
+document.querySelector("#forecast").onclick = () => document.querySelector("#weather").showModal();
+let savedCity;
+try { savedCity = localStorage.getItem("weatherCity"); } catch { /* Standardort verwenden */ }
+document.querySelector("#place").lastChild.textContent = savedCity || weatherCity.value;
 
 if (savedCity) {
   weatherCity.value = savedCity;
