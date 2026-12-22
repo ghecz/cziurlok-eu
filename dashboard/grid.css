@@ -1,0 +1,101 @@
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sky {
+  position: relative; isolation: isolate; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; padding: 28px 1.5% 48px;
+  min-height: clamp(275px, 24vw, 350px);
+  background: radial-gradient(ellipse at 75% 85%, var(--tint), transparent 68%);
+}
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; mask-image: linear-gradient(90deg, transparent, #0002 19%, black 47%); }
+.orb {
+  position: absolute; right: 12%; top: 11%; width: clamp(35px, 4vw, 55px);
+  aspect-ratio: 1; background: var(--gold); border-radius: 50%; z-index: -1;
+  box-shadow: 0 0 35px #ffc60060;
+}
+.sky.night .orb {
+  mask-image: radial-gradient(circle at 75% 32%, transparent 48%, black 50%);
+}
+#date { color: var(--accent); font-weight: 750; letter-spacing: .04em; font-size: clamp(12px,1.3vw,17px); text-transform: uppercase; }
+.time { font-variant-numeric: tabular-nums; font-size: clamp(72px,8.5vw,120px); font-weight: 750; letter-spacing: -.055em; line-height: 1.13; }
+#seconds { color: var(--accent); font-size: .38em; margin-left: .35em; letter-spacing: -.03em; }
+#forecast, #place { display: flex; align-items: center; gap: 8px; }
+#forecast { padding: 0; font-weight: 550; flex-wrap: wrap; max-width: 100%; text-shadow: 0 1px 5px var(--bg); }
+#forecast:hover { color: var(--accent); }
+#place, #weather-wind:not(:empty) { padding-right: 12px; border-right: 1px solid var(--line); }
+#weather-wind:not(:empty) { border-right: 0; border-left: 1px solid var(--line); padding-left: 12px; }
+#motion { position: absolute; bottom: 4px; right: 0; width: 44px; color: var(--muted); font-size: 15px; background: var(--bg); border-radius: 50%; }
+.shortcuts, .panels { display: grid; gap: 16px; }
+.shortcuts { grid-template-columns: repeat(4,1fr); margin-bottom: 20px; }
+.shortcuts a, .panels h2, .title {
+  display: flex; align-items: center; gap: 12px;
+}
+.shortcuts a {
+  font-weight: 650; color: inherit; background: var(--panel); padding: 16px;
+  border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s;
+}
+.shortcuts a::after { content: "↗︎"; color: var(--accent); margin-left: auto; }
+.shortcuts a:hover, #symbols button:hover, #symbols button[aria-pressed=true] {
+  border-color: var(--accent); background: var(--tint); text-decoration: none;
+}
+.shortcuts svg, .panels h2 svg { color: var(--accent); }
+.dark .views-card svg { color: var(--gold); }
+.panels { grid-template-columns: minmax(0,1.45fr) minmax(415px,1fr); }
+.panels .card { padding: clamp(16px,1.6vw,24px); }
+.finance-card { grid-row: span 2; }
+.title { justify-content: space-between; flex-wrap: wrap; }
+.title a { font-size: 14px; font-weight: 650; }
+.title h2 { margin: 0; }
+#symbols { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+#symbols button { border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 650; padding: 0 15px; }
+#symbols button[aria-pressed=true] { color: var(--accent); }
+#market-preview { overflow: hidden; }
+.exchange { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 10px; align-items: center; }
+.exchange div { display: flex; min-width: 0; align-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+.exchange input, .exchange output { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; padding: 8px; background: transparent; border: none; }
+.exchange select { flex: none; border: none; background: var(--bg); min-height: 44px; border-radius: 8px; font-size: 16px; font-weight: 600; }
+#swap { background: var(--gold); color: #041017; border-radius: 50%; display: grid; place-items: center; }
+#swap:hover { background: #ffe978; }
+.panels small { display: block; margin-top: 12px; }
+#exchange-date { text-align: center; }
+.views-stats { display: flex; margin: 0; gap: 8%; }
+.views-stats div { display: flex; flex-direction: column-reverse; min-width: 0; }
+.views-stats div + div { border-left: 1px solid var(--line); padding-left: 8%; }
+.views-stats dd { margin: 0; font-size: clamp(24px,2.4vw,34px); font-weight: 700; }
+.views-stats dt { color: var(--muted); font-size: 14px; }
+@media (max-width: 960px) {
+  .shortcuts { grid-template-columns: repeat(2,1fr); }
+  .panels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .finance-card { grid-column: 1/-1; }
+  .exchange { gap: 6px; }
+  #weather-wind { display: none; }
+}
+@media (max-width: 815px) and (min-width: 701px), (max-width: 420px) {
+  .exchange { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  #swap { width: 44px; justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 700px) {
+  .panels { grid-template-columns: minmax(0,1fr); }
+  .sky { justify-content: flex-start; padding: 24px 0 90px; min-height: 234px; }
+  .sky canvas { mask-image: linear-gradient(transparent 5%, black 75%); }
+  .orb { right: 7%; }
+  .time { font-size: clamp(54px,15vw,80px); }
+  #seconds, #weather-description { display: none; }
+  #forecast { font-size: 14px; }
+  .shortcuts { gap: 9px; margin-bottom: 14px; }
+  .shortcuts a { gap: 7px; padding: 13px 8px; font-size: clamp(13px,3.55vw,16px); }
+  .shortcuts a::after { display: none; }
+  #symbols button { padding: 0 9px; flex: 1; }
+  .title { gap: 6px; }
+  .title a { font-size: 12px; }
+}
+.shortcuts .compact { display: none; }
+@media (max-width: 374px) {
+  .shortcuts a:first-child span:first-of-type { display: none; }
+  .shortcuts .compact { display: inline; }
+}
+@media (max-width: 650px) {
+  .sky canvas { mask-image: linear-gradient(transparent 8%, black 85%); }
+}
+@media (max-width: 480px) {
+  .finance-card { padding-inline: 10px; }
+  #symbols button { padding-inline: 6px; }
+}

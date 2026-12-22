@@ -35,7 +35,7 @@ function createTradingViewWidget(symbol, height) {
     width: "100%",
     height,
     locale: "de",
-    colorTheme: "dark",
+    colorTheme: document.body.classList.contains("dark") ? "dark" : "light",
     isTransparent: true,
     autosize: false
   });
