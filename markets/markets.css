@@ -114,6 +114,10 @@
 /* INTELLIGENTE SYMBOLSUCHE      */
 /* ============================= */
 
+.search-results:empty {
+  display: none;
+}
+
 .search-results {
   display: grid;
   gap: 6px;

@@ -46,18 +46,15 @@
       <input
         id="symbol-input"
         type="search"
-        placeholder="Apple, Microsoft, Bitcoin, MSCI World ..."
+        placeholder="Name oder Kürzel, z. B. VW, ASML"
         maxlength="60"
         autocomplete="off"
         aria-controls="search-results"
         required
       >
-      <div id="search-results"
-        class="search-results"
-        aria-live="polite">
-      </div>
       <button type="submit" data-icon="plus">Hinzufügen</button>
     </div>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
   </form>
 
   <p id="watchlist-message" aria-live="polite"></p>
