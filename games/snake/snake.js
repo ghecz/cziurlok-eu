@@ -133,9 +133,8 @@ function updateButtons() {
   startButton.disabled = gameRunning && !gamePaused;
   pauseButton.disabled = !gameRunning;
 
-  pauseButton.textContent = gamePaused
-    ? "▶️ Fortsetzen"
-    : "⏸️ Pause";
+  pauseButton.replaceChildren(siteIcon(gamePaused ? "play" : "pause"),
+    gamePaused ? "Fortsetzen" : "Pause");
 }
 
 function getSpeed() {
@@ -312,7 +311,7 @@ function startGame() {
   gameRunning = true;
   gamePaused = false;
 
-  statusElement.textContent = "🐍 Spiel läuft!";
+  statusElement.replaceChildren(siteIcon("snake"), "Spiel läuft!");
 
   updateButtons();
 
@@ -332,11 +331,11 @@ function togglePause() {
 
   if (gamePaused) {
 
-    statusElement.textContent = "⏸️ Pausiert";
+    statusElement.replaceChildren(siteIcon("pause"), "Pausiert");
 
   } else {
 
-    statusElement.textContent = "🐍 Spiel läuft!";
+    statusElement.replaceChildren(siteIcon("snake"), "Spiel läuft!");
     gameTimer = setTimeout(gameStep, getSpeed());
 
   }
@@ -356,9 +355,8 @@ function endGame(won = false) {
   updateStats();
   updateButtons();
 
-  statusElement.textContent = won
-    ? "🏆 Gewonnen! Das Spielfeld ist voll!"
-    : "💥 Game Over! Punkte: " + score;
+  statusElement.replaceChildren(siteIcon(won ? "trophy" : "alert"),
+    won ? "Gewonnen! Das Spielfeld ist voll!" : "Game Over! Punkte: " + score);
 }
 
 

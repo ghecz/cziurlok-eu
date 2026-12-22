@@ -7,7 +7,7 @@
   <title>Arcade | cziurlok.eu</title>
 
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
-  <script src="/layout.js" defer></script>
+  <script src="/layout.js?v=2" defer></script>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../cards.css">
   <link rel="stylesheet" href="games.css">
@@ -29,7 +29,7 @@
 
         <span class="subtitle">CZIURLOK ARCADE</span>
 
-        <h1>🎮 Meine Arcade</h1>
+        <h1 data-icon="game">Meine Arcade</h1>
 
         <p>
           Kleine Browsergames zum Entspannen,
@@ -44,7 +44,7 @@
 
         <article class="card game-card">
 
-          <div class="game-icon">🐍</div>
+          <div class="game-icon" data-icon="snake"></div>
 
           <h2>Snake</h2>
 
@@ -54,14 +54,12 @@
           </p>
 
           <div class="game-features">
-            <span>⌨️ Tastatur</span>
-            <span>📱 Touch</span>
-            <span>🏆 Highscore</span>
+            <span data-icon="keyboard">Tastatur</span>
+            <span data-icon="phone">Touch</span>
+            <span data-icon="trophy">Highscore</span>
           </div>
 
-          <a href="snake/" class="market-link">
-            Spiel starten →
-          </a>
+          <a href="snake/" class="market-link" data-after="right">Spiel starten</a>
 
         </article>
 
@@ -69,7 +67,7 @@
 
         <article class="card game-card">
 
-          <div class="game-icon">🧩</div>
+          <div class="game-icon" data-icon="puzzle"></div>
 
           <h2>Weitere Spiele</h2>
 

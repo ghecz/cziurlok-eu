@@ -13,7 +13,7 @@
       const widget = createTradingViewWidget(symbol, 220);
       const fallback = document.createElement("a");
       fallback.href = "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(symbol);
-      fallback.textContent = symbol + " auf TradingView öffnen ↗︎";
+      fallback.append(symbol + " auf TradingView öffnen ", siteIcon("external"));
       widget.querySelector("script").onerror = () => widget.replaceChildren(fallback);
       preview.replaceChildren(widget);
     };

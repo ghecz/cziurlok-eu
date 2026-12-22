@@ -6,7 +6,7 @@
 
   <title>Port Lookup | cziurlok.eu</title>
 
-  <script src="/layout.js" defer></script>
+  <script src="/layout.js?v=2" defer></script>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../tools.css">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
@@ -27,7 +27,7 @@
       <section class="hero">
         <span class="subtitle">NETWORK ENGINEER TOOLKIT</span>
 
-        <h1>🔌 Port & Protocol Lookup</h1>
+        <h1 data-icon="plug">Port & Protocol Lookup</h1>
 
         <p>
           Durchsuche häufig verwendete Netzwerkports,
@@ -48,14 +48,14 @@
           autocomplete="off"
         >
 
-        <label for="port-filter">Kategorie</label>
+        <label data-icon="star" for="port-filter">Kategorie</label>
 
         <select id="port-filter">
           <option value="all">Alle</option>
           <option value="TCP">TCP</option>
           <option value="UDP">UDP</option>
           <option value="IP">IP-Protokolle</option>
-          <option value="favorites">⭐ Favoriten</option>
+          <option value="favorites">Favoriten</option>
         </select>
 
         <p id="port-count" aria-live="polite"></p>
@@ -68,7 +68,7 @@
 
       <section class="card ports-info">
 
-        <h2>💡 Gut zu wissen</h2>
+        <h2 data-icon="bulb">Gut zu wissen</h2>
 
         <p>
           TCP und UDP verwenden Portnummern

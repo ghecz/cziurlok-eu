@@ -32,7 +32,7 @@
   font-weight: 650; color: inherit; background: var(--panel); padding: 16px;
   border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s;
 }
-.shortcuts a::after { content: "↗︎"; color: var(--accent); margin-left: auto; }
+.shortcuts a > svg:last-child { color: var(--accent); margin-left: auto; }
 .shortcuts a:hover, #symbols button:hover, #symbols button[aria-pressed=true] {
   border-color: var(--accent); background: var(--tint); text-decoration: none;
 }
@@ -82,7 +82,7 @@
   #forecast { font-size: 14px; }
   .shortcuts { gap: 9px; margin-bottom: 14px; }
   .shortcuts a { gap: 7px; padding: 13px 8px; font-size: clamp(13px,3.55vw,16px); }
-  .shortcuts a::after { display: none; }
+  .shortcuts a > svg:last-child { display: none; }
   #symbols button { padding: 0 9px; flex: 1; }
   .title { gap: 6px; }
   .title a { font-size: 12px; }

@@ -111,3 +111,39 @@ footer span { text-align: right; }
   .hero { padding: 28px 0 16px; }
   footer { font-size: 12px; }
 }
+
+/* Beide Marktansichten nutzen dasselbe eingebettete Mini-Chart.
+   Die seitlichen hellen Pixel liegen innerhalb des fremden Frames. */
+.tradingview-widget-container iframe {
+  display: block;
+  border: 0;
+  clip-path: inset(0 2px round 8px);
+}
+
+/* Beschriftete Icons folgen der Schriftgröße und der Textfarbe. */
+.icon { vertical-align: middle; pointer-events: none; }
+:is(.hero h1, .tool-icon, .game-icon, .ports-info h2, #weather-icon) .icon {
+  color: var(--accent);
+}
+:is(h1, h2, label, .snake-actions button, .symbol-input-row button, .remove-chart,
+    .snake-hint, #game-status, #weather-status, .game-card span, form button[data-icon]) > .icon {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .38em;
+  vertical-align: -.2em;
+}
+:is(.market-link, .title a, #weather a, footer span) > .icon {
+  width: 1em;
+  height: 1em;
+  margin-left: .35em;
+  vertical-align: -.14em;
+}
+footer span .icon, .favorite-button[aria-pressed="true"] .icon {
+  fill: var(--gold);
+  color: #a57700;
+}
+.dark :is(footer span, .favorite-button[aria-pressed="true"]) .icon { color: var(--gold); }
+button[aria-label="Schließen"] .icon { width: .9em; height: .9em; margin: 0; vertical-align: middle; }
+#motion .icon { width: 18px; height: 18px; }
+#forecast > span:last-child .icon { width: 15px; }
+main > #main-navigation .nav-link { gap: 12px; }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cziurlok.eu | Personal Dashboard</title>
-  <script src="/layout.js" defer></script>
+  <script src="/layout.js?v=2" defer></script>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="stylesheet" href="/dashboard/grid.css">
@@ -38,12 +38,12 @@
           <span id="weather-temperature">– °C</span>
           <span id="weather-description"></span>
           <span id="weather-wind"></span>
-          <span aria-hidden="true">⌄</span>
+          <span aria-hidden="true" data-icon="down"></span>
         </button>
-        <button id="motion" aria-label="Animation anhalten">Ⅱ</button>
+        <button id="motion" aria-label="Animation anhalten"></button>
       </section>
       <dialog id="weather" aria-label="Wetter und Standort">
-        <form method="dialog"><strong>Wetter und Standort</strong><button aria-label="Schließen">×</button></form>
+        <form method="dialog"><strong>Wetter und Standort</strong><button aria-label="Schließen" data-icon="close"></button></form>
         <form id="weather-form">
           <input type="text" id="weather-city" value="Iserlohn" aria-label="Stadt" required>
           <button type="submit" id="weather-button">Suchen</button>
@@ -52,19 +52,19 @@
         <p><span id="weather-icon"></span> <span id="summary"></span></p>
         <p>Gefühlt <strong id="weather-feels">–</strong></p>
         <p>Maximum <strong id="weather-max">–</strong> · Minimum <strong id="weather-min">–</strong></p>
-        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗︎</a>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-after="external">Open-Meteo</a>
       </dialog>
       <nav class="shortcuts" aria-label="Schnellzugriff">
-        <a data-icon="calc" href="/tools/subnet/" aria-label="Subnetzrechner"><span>Subnetzrechner</span><span class="compact">Subnetze</span></a>
-        <a data-icon="globe" href="/tools/dns/">DNS-Lookup</a>
-        <a data-icon="swap" href="/tools/converter/">IP-Konverter</a>
-        <a data-icon="plug" href="/tools/ports/">Portsuche</a>
+        <a data-icon="calc" href="/tools/subnet/" data-after="external" aria-label="Subnetzrechner"><span>Subnetzrechner</span><span class="compact">Subnetze</span></a>
+        <a data-icon="globe" href="/tools/dns/" data-after="external">DNS-Lookup</a>
+        <a data-icon="swap" href="/tools/converter/" data-after="external">IP-Konverter</a>
+        <a data-icon="plug" href="/tools/ports/" data-after="external">Portsuche</a>
       </nav>
       <div class="panels">
         <article class="card finance-card">
           <div class="title">
             <h2 data-icon="chart">Finanzmärkte</h2>
-            <a href="/markets/">Alle Märkte ↗︎</a>
+            <a href="/markets/" data-after="external">Alle Märkte</a>
           </div>
           <div id="symbols" role="group" aria-label="Watchlist"></div>
           <div id="market-preview"></div>

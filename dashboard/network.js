@@ -119,7 +119,7 @@
   function sync() {
     cancelAnimationFrame(frame);
     layer.hidden = paused;
-    motion.textContent = paused ? "▶︎" : "Ⅱ";
+    motion.replaceChildren(siteIcon(paused ? "play" : "pause"));
     motion.setAttribute("aria-label", paused ? "Animation starten" : "Animation anhalten");
     if (!paused && visible && !document.hidden) frame = requestAnimationFrame(animate);
   }
