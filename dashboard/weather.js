@@ -11,25 +11,25 @@ const weatherStatus = document.getElementById("weather-status");
 
 function getWeatherInfo(code) {
 
-  if (code === 0) return ["☀️", "Klarer Himmel"];
+  if (code === 0) return ["sun", "Klarer Himmel"];
 
-  if (code <= 3) return ["⛅", "Teilweise bewölkt"];
+  if (code <= 3) return ["cloud", "Teilweise bewölkt"];
 
-  if (code <= 48) return ["🌫️", "Nebel"];
+  if (code <= 48) return ["fog", "Nebel"];
 
-  if (code <= 57) return ["🌦️", "Nieselregen"];
+  if (code <= 57) return ["rain", "Nieselregen"];
 
-  if (code <= 67) return ["🌧️", "Regen"];
+  if (code <= 67) return ["rain", "Regen"];
 
-  if (code <= 77) return ["❄️", "Schnee"];
+  if (code <= 77) return ["snow", "Schnee"];
 
-  if (code <= 82) return ["🌧️", "Regenschauer"];
+  if (code <= 82) return ["rain", "Regenschauer"];
 
-  if (code <= 86) return ["🌨️", "Schneeschauer"];
+  if (code <= 86) return ["snow", "Schneeschauer"];
 
-  if (code >= 95) return ["⛈️", "Gewitter"];
+  if (code >= 95) return ["storm", "Gewitter"];
 
-  return ["🌤️", "Wetter"];
+  return ["cloud", "Wetter"];
 }
 
 // Wetterdaten abrufen
@@ -96,8 +96,7 @@ async function loadWeather(city) {
 
     // Werte anzeigen
 
-    document.getElementById("weather-icon").textContent =
-      icon;
+    document.getElementById("weather-icon").replaceChildren(siteIcon(icon));
 
     document.getElementById("weather-temperature").textContent =
       current.temperature_2m + " °C";
@@ -117,9 +116,7 @@ async function loadWeather(city) {
     document.getElementById("weather-min").textContent =
       daily.temperature_2m_min[0] + " °C";
 
-    weatherStatus.textContent =
-      "📍 " + location.name +
-      ", " + location.country;
+    weatherStatus.replaceChildren(siteIcon("pin"), location.name + ", " + location.country);
 
     // Standort speichern
 
@@ -131,8 +128,7 @@ async function loadWeather(city) {
 
   } catch (error) {
 
-    weatherStatus.textContent =
-      "⚠️ " + error.message;
+    weatherStatus.replaceChildren(siteIcon("alert"), error.message);
 
     console.error(error);
 

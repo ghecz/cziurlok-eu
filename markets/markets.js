@@ -161,7 +161,7 @@ function createMoveButton(symbol, direction, disabled) {
   const title = direction < 0 ? "Nach oben verschieben" : "Nach unten verschieben";
   button.type = "button";
   button.className = "move-chart";
-  button.textContent = direction < 0 ? "⬆️" : "⬇️";
+  button.append(siteIcon(direction < 0 ? "up" : "down"));
   button.title = title;
   button.setAttribute("aria-label", symbol + " " + title.toLowerCase());
   button.disabled = disabled;
@@ -192,7 +192,7 @@ function createChart(symbol) {
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.className = "remove-chart";
-  removeButton.textContent = "✕ Entfernen";
+  removeButton.append(siteIcon("close"), "Entfernen");
 
   removeButton.addEventListener("click", () => {
     symbols = symbols.filter(item => item !== symbol);

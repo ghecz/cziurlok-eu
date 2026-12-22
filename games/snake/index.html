@@ -7,7 +7,7 @@
   <title>Snake | cziurlok.eu</title>
 
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
-  <script src="/layout.js" defer></script>
+  <script src="/layout.js?v=2" defer></script>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../games.css">
   <link rel="stylesheet" href="snake.css">
@@ -30,7 +30,7 @@
 
         <span class="subtitle">CZIURLOK ARCADE</span>
 
-        <h1>🐍 Snake</h1>
+        <h1 data-icon="snake">Snake</h1>
 
         <p>
           Sammle Futter, werde länger
@@ -77,16 +77,13 @@
 
         <div class="snake-actions">
 
-          <button id="start-button" type="button">
-            ▶️ Start
+          <button id="start-button" type="button" data-icon="play">Start
           </button>
 
-          <button id="pause-button" type="button" disabled>
-            ⏸️ Pause
+          <button id="pause-button" type="button" disabled data-icon="pause">Pause
           </button>
 
-          <button id="restart-button" type="button">
-            🔄 Neustart
+          <button id="restart-button" type="button" data-icon="restart">Neustart
           </button>
 
         </div>
@@ -95,32 +92,23 @@
 
           <button class="direction-button up"
                   data-direction="up"
-                  aria-label="Nach oben">
-            ▲
-          </button>
+                  aria-label="Nach oben" data-icon="up"></button>
 
           <button class="direction-button left"
                   data-direction="left"
-                  aria-label="Nach links">
-            ◀
-          </button>
+                  aria-label="Nach links" data-icon="left"></button>
 
           <button class="direction-button down"
                   data-direction="down"
-                  aria-label="Nach unten">
-            ▼
-          </button>
+                  aria-label="Nach unten" data-icon="down"></button>
 
           <button class="direction-button right"
                   data-direction="right"
-                  aria-label="Nach rechts">
-            ▶
-          </button>
+                  aria-label="Nach rechts" data-icon="right"></button>
 
         </div>
 
-        <p class="snake-hint">
-          ⌨️ Pfeiltasten / WASD · Leertaste = Pause
+        <p class="snake-hint" data-icon="keyboard">Pfeiltasten / WASD · Leertaste = Pause
         </p>
 
       </section>

@@ -287,8 +287,7 @@ function renderPorts() {
     const isFavorite =
       favorites.includes(getPortId(port));
 
-    favoriteButton.textContent =
-      isFavorite ? "⭐" : "☆";
+    favoriteButton.append(siteIcon("star"));
 
     favoriteButton.setAttribute(
       "aria-label",
