@@ -53,7 +53,9 @@ button:disabled { cursor: default; }
 .header-actions { gap: 8px; }
 #search { gap: 12px; font-size: .9rem; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
 kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
-#theme-toggle { width: 44px; display: grid; place-items: center; }
+.portal-link { color: inherit; height: 44px; }
+.portal-link:hover { background: var(--tint); border-radius: 10px; }
+.portal-link, #theme-toggle { width: 44px; display: grid; place-items: center; }
 .dark #theme-toggle { color: var(--gold); }
 .header-actions button:hover { background: var(--tint); border-radius: 10px; }
 dialog {
@@ -105,6 +107,11 @@ footer span { text-align: right; }
   .navigation span { display: none; }
   .navigation :is(.short, svg) { display: block; }
   .navigation a:focus-visible { outline-offset: -4px; }
+}
+@media (max-width: 370px) {
+  .header-actions { gap: 0; }
+  .header { gap: 4px; }
+  .logo { font-size: 18px; gap: 5px; }
 }
 @media (max-width: 650px) {
   .dashboard { grid-template-columns: minmax(0,1fr); }
