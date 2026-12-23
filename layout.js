@@ -1,5 +1,6 @@
 (() => {
   const paths = {
+    lock: "M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM7 10V7a5 5 0 0 1 10 0v3M12 14v3",
     plus: "M12 5v14M5 12h14",
     close: "M5 5l14 14M5 19 19 5",
     up: "M12 21V3M5 10l7-7 7 7",
@@ -67,6 +68,15 @@
   logo.innerHTML = '<img src="/mark.svg" alt="" width="43" height="32">cziurlok.eu';
   header.prepend(logo);
   header.append(actions);
+
+  const portal = document.createElement("a");
+  portal.href = "https://home.cziurlok.eu/";
+  portal.className = "portal-link";
+  portal.title = "Privatbereich";
+  portal.setAttribute("aria-label", portal.title);
+  portal.referrerPolicy = "no-referrer";
+  portal.append(icon("lock"));
+  actions.append(portal);
 
   function renderFooter(title = "Nur der BVB") {
     const note = document.createElement("span");
